@@ -1,0 +1,91 @@
+/* Records only: parent owns section layout, typography tokens and page rhythm. */
+.records-featured { margin-top: 3rem; }
+.records-project { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); }
+.records-project:last-child { border-bottom: 1px solid var(--line); }
+.records-project-image { margin: 0; min-width: 0; }
+.records-project-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.records-project-image figcaption { margin-top: .65rem; font: .65rem/1.5 var(--mono); color: var(--ink); }
+.records-project-copy { min-width: 0; }
+.records-eyebrow { margin: 0 0 1rem; color: var(--red); font: .68rem/1.6 var(--mono); letter-spacing: .04em; }
+.records-project h3 { margin: 0 0 1rem; font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 400; line-height: 1.08; letter-spacing: -.045em; }
+.records-project h3 a { color: var(--ink); text-decoration: none; }
+.records-project h3 a span { color: var(--red); font-family: var(--mono); font-size: .65em; white-space: nowrap; }
+.records-project-copy > p:not(.records-eyebrow) { max-width: 43ch; font-size: 1rem; line-height: 1.65; }
+.records-project-copy > p.records-project-note { font-size: .78rem; line-height: 1.55; border-left: 2px solid var(--red); padding-left: .85rem; margin: 1.25rem 0; }
+.records-file-link { display: inline-block; padding: .4rem 0; color: var(--ink); font: .72rem/1.5 var(--mono); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.records-file-link span { color: var(--red); }
+.records-archive { margin-top: 3rem; border-bottom: 1px solid var(--line); }
+.records-archive > summary { list-style: none; display: flex; align-items: center; gap: 1rem; cursor: pointer; padding: 1rem 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.records-archive > summary::-webkit-details-marker { display: none; }
+.records-archive > summary > span:first-child { font: 1.4rem/1.3 var(--display); letter-spacing: -.03em; }
+.records-archive-total { margin-left: auto; font: .7rem/1.5 var(--mono); }
+.records-toggle { width: 1rem; height: 1rem; position: relative; flex: 0 0 1rem; }
+.records-toggle::before, .records-toggle::after { content: ''; position: absolute; background: var(--red); }
+.records-toggle::before { width: 1rem; height: 2px; top: 7px; left: 0; }
+.records-toggle::after { width: 2px; height: 1rem; top: 0; left: 7px; }
+.records-archive[open] .records-toggle::after { display: none; }
+.records-archive-content { padding-bottom: 1.25rem; }
+.records-archive-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; padding-top: 1.5rem; }
+.records-search-field { flex: 1 1 18rem; max-width: 34rem; }
+.records-search-field label { display: block; font: .7rem/1.5 var(--mono); margin-bottom: .5rem; }
+.records-search-field input { box-sizing: border-box; width: 100%; min-height: 46px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; padding: .65rem .2rem; font: 1rem/1.4 var(--mono); color: var(--ink); }
+.records-search-field input::placeholder { color: #64625a; opacity: 1; }
+.records-reset { color: var(--ink); border: 1px solid var(--line); background: transparent; padding: .65rem .8rem; min-height: 44px; font: .75rem/1.4 var(--mono); cursor: pointer; }
+.records-result-count { margin: 0 0 .7rem auto; font: .7rem/1.5 var(--mono); }
+.records-archive-note { font: .72rem/1.6 var(--mono); max-width: 85ch; margin: 1rem 0 1.5rem; }
+.records-repo-list { list-style: none; padding: 0; margin: 0; counter-reset: records-repository; }
+.records-repo { counter-increment: records-repository; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1.5rem; padding: 1rem 0 1rem 3rem; border-top: 1px solid var(--line); }
+.records-repo::before { content: counter(records-repository, decimal-leading-zero); position: absolute; top: 1.1rem; left: 0; color: var(--red); font: .72rem/1.5 var(--mono); }
+.records-repo > a { min-width: 0; width: fit-content; color: var(--ink); font-size: .96rem; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; text-decoration: none; }
+.records-repo > a > span { color: var(--red); white-space: nowrap; }
+.records-repo-meta { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-end; gap: .55rem; font: .65rem/1.6 var(--mono); }
+.records-fork { color: var(--red); border-bottom: 1px solid var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.records-repo > p { grid-column: 1 / -1; margin: 0; max-width: 85ch; font-size: .82rem; line-height: 1.6; }
+.records-no-results { padding: 1.5rem 0; font: .85rem/1.6 var(--mono); }
+.records-archive-source { margin-top: 1rem; }
+.records-award-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; border-top: 2px solid var(--ink); padding: 1rem 0; margin-top: 3rem; }
+.records-award-heading h3 { font: 1.25rem/1.3 var(--display); letter-spacing: -.03em; margin: 0; }
+.records-award-heading p { margin: 0; font: .68rem/1.5 var(--mono); }
+.records-awards, .records-distinctions { padding: 0; margin: 0; list-style: none; }
+.records-award { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) 3rem; gap: 1rem; align-items: start; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.records-rank { display: flex; align-items: baseline; gap: .15rem; font: 2.4rem/1 var(--display); color: var(--red); letter-spacing: -.055em; }
+.records-rank > span { font: .65rem/1 var(--mono); letter-spacing: 0; }
+.records-award-info h4, .records-distinctions h4 { margin: 0 0 .3rem; font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.records-award-info p, .records-distinctions li p { margin: 0; font-size: .8rem; line-height: 1.6; }
+.records-award time, .records-distinctions time { font: .7rem/1.7 var(--mono); text-align: right; }
+.records-award-info p.records-award-addendum { margin-top: .45rem; font: .67rem/1.65 var(--mono); }
+.records-award-addendum a { color: var(--red); display: inline-block; padding: .2rem .35rem; }
+.records-distinction-heading { margin-top: 2rem; }
+.records-distinctions li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3rem; gap: 1rem; border-top: 1px solid var(--line); padding: 1rem 0; }
+.records-distinction-rank { font: .78rem/1.6 var(--mono); color: var(--red); }
+.records-source-note { border-top: 1px solid var(--line); padding-top: 1rem; margin: 1rem 0 0; max-width: 100ch; font: .67rem/1.65 var(--mono); }
+.records-source-note a { color: var(--ink); text-underline-offset: .2em; }
+.records-project a:hover, .records-repo > a:hover, .records-file-link:hover, .records-source-note a:hover { color: var(--red); }
+.records-project a:focus-visible, .records-archive summary:focus-visible, .records-archive a:focus-visible, .records-archive input:focus-visible, .records-archive button:focus-visible, .records-awards a:focus-visible, .records-source-note a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+.records-archive [hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .records-featured { margin-top: 2rem; }
+  .records-project { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0 2rem; }
+  .records-project-copy > p:not(.records-eyebrow) { max-width: none; }
+  .records-project-image img { aspect-ratio: 4 / 3; }
+  .records-archive > summary { flex-wrap: wrap; gap: .4rem 1rem; }
+  .records-archive > summary > span:first-child { flex: 1; font-size: 1.2rem; }
+  .records-archive-total { order: 3; width: 100%; margin-left: 0; }
+  .records-result-count { flex: 1 1 100%; margin: 0; }
+  .records-repo { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding-left: 2rem; }
+  .records-repo-meta { justify-content: flex-start; }
+  .records-repo > a { padding: .15rem 0; }
+  .records-award { grid-template-columns: 3.8rem minmax(0, 1fr) 2.5rem; gap: .65rem; }
+  .records-rank { font-size: 2rem; }
+  .records-award-info h4, .records-distinctions h4 { font-size: .92rem; }
+  .records-distinctions li { grid-template-columns: minmax(0, 1fr) 2.5rem; gap: .4rem .65rem; }
+  .records-distinction-rank { grid-column: 1; }
+  .records-distinctions li > div { grid-column: 1; grid-row: 2; }
+  .records-distinctions time { grid-column: 2; grid-row: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .records-project a, .records-repo > a, .records-file-link { transition: color 150ms ease; }
+}
+
+/* Darker print ink for fine labels; larger display and decorative marks retain vermilion. */
+.records-eyebrow,.records-fork,.records-distinction-rank,.records-repo::before,.records-rank > span{color:#b7351f}
