@@ -197,7 +197,7 @@ A cover fit check measures the candidate layout, its text overflow, and the usab
 
 ### Requirements
 
-- Node.js compatible with the targets configured in `vite.config.js` (ES2019-era browsers are included in the build target list).
+- Node.js supported by the pinned Vite 7.1.12 release for install, development, and build commands. The generated JavaScript targets ES2019, Safari 14, Chrome 80, and Firefox 78.
 - [pnpm](https://pnpm.io/) matching the project’s pinned package manager version (`pnpm@11.25.0`).
 
 ### Install and start
