@@ -1,3 +1,4 @@
+import { canvasPixelRatio } from './display-budget.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -51,7 +52,7 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionIsReduced = () => Boolean(reducedMotion || media.matches);
   const canvas = renderer.domElement;
-  canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;';
+  canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab;';
   canvas.setAttribute('aria-hidden', 'true');
   canvas.setAttribute('role', 'presentation');
 
@@ -70,7 +71,7 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
 
   try {
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const touchDisplay = window.matchMedia('(pointer: coarse)');
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.22;
@@ -98,7 +99,8 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
     const keyLight = new THREE.DirectionalLight(0xffeed7, 4.8);
     keyLight.position.set(-4.5, 9, 7);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
+    const shadowSize = touchDisplay.matches || host.clientWidth <= 560 ? 1024 : 2048;
+    keyLight.shadow.mapSize.set(shadowSize, shadowSize);
     keyLight.shadow.camera.left = -7;
     keyLight.shadow.camera.right = 7;
     keyLight.shadow.camera.top = 7;
@@ -692,6 +694,11 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
     function tick(time) {
       frame = 0;
       if (!canRender()) { lastTime = 0; return; }
+      // A high-refresh phone needs no 90/120 Hz render of the idle robot.
+      // Keep the page timeline independent; the scene samples its latest pose.
+      if (touchDisplay.matches && !motionIsReduced() && lastTime && time-lastTime < 30) {
+        frame=requestAnimationFrame(tick); return;
+      }
       const dt = lastTime ? Math.min((time-lastTime)/1000,0.05) : 1/60;
       lastTime = time;
       elapsed += dt;
@@ -717,8 +724,8 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
       if (disposed) return;
       width=host.clientWidth; height=host.clientHeight;
       if (!width || !height) { stop(); return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.75));
-      renderer.setSize(width,height,false);
+      const ratio = canvasPixelRatio(width, height, window.devicePixelRatio, touchDisplay.matches);
+      renderer.setDrawingBufferSize(width, height, ratio);
       camera.aspect=width/height;
       applyPose();
       wake();

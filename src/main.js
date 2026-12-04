@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { autoModelAllowed } from './display-budget.js';
 import { createCoverStory } from './cover-story.js';
 import { createDocumentFlow } from './document-flow.js';
 import { installFieldArt } from './field-art.js';
@@ -33,7 +34,7 @@ $('#motion-toggle').addEventListener('click',()=>{paused=!paused;try{localStorag
 reduceQuery.addEventListener('change',applyMotion);
 document.addEventListener('visibilitychange',startLoop);
 window.addEventListener('scroll',()=>{if(calm)flow?.render()},{passive:true});
-window.addEventListener('resize',()=>{story.enable();onLayout()},{passive:true});
+window.addEventListener('resize',()=>{story.invalidate();onLayout()},{passive:true});
 document.addEventListener('toggle',onLayout,true);
 document.addEventListener('portfolio:layout',onLayout);
 window.addEventListener('pointermove',e=>{if(!fine.matches||calm||e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;if(!cursorSeen){cx=mx;cy=my}cursorSeen=true},{passive:true});document.documentElement.addEventListener('pointerleave',()=>{cursorSeen=false;cursor.style.display='none'});
@@ -42,7 +43,7 @@ function closeScene(focus=true){drawing?.dispose();drawing=null;host.hidden=true
 async function openScene(automatic=false){
  if(loading)return;
  if(drawing){if(!automatic){userClosed=true;closeScene()}return}
- if(automatic&&(userClosed||calm||navigator.connection?.saveData))return;
+ if(automatic&&(userClosed||calm||!autoModelAllowed(navigator)))return;
  loading=true;inspect.disabled=true;inspect.lastElementChild.textContent='Loading 3D…';status.textContent='';
  try{
    const {mountWorkstation}=await import('./workstation.js');

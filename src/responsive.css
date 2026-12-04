@@ -1,0 +1,243 @@
+/* Responsive finishing layer — load after all existing stylesheets.
+   Keep the poster/cover story and every motion transform in their owning files.
+   The shared wrapper retains the original 1450px editorial measure. */
+/* Reserve the larger side inset in both gutters; auto centering alone would
+   leave half of an asymmetric landscape notch over the content. */
+.wrap.wrap {
+  --edge-gutter: max(var(--inset), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  width: min(calc(100% - var(--edge-gutter) - var(--edge-gutter)), 1450px);
+}
+
+/* A flexible masthead can grow with text rather than clipping its links. */
+.masthead { padding-top: env(safe-area-inset-top, 0px); }
+.nav-inner {
+  height: auto;
+  min-height: 76px;
+  padding-block: 8px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.wordmark { flex-shrink: 0; min-height: 44px; align-items: center; }
+.brand-caption { min-width: 0; overflow-wrap: anywhere; }
+.masthead nav { flex-wrap: wrap; min-width: 0; }
+.masthead nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: max(13px, .8125rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.nav-cta {
+  min-height: 44px;
+  min-width: 0;
+  font-size: max(13px, .8125rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.nav-cta svg, .profile-links svg, .contact-links svg, .footer-inner svg {
+  flex-shrink: 0;
+}
+
+/* Min-content should never force the profile, practice list or invitation wide. */
+.about { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.toolkit { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.contact-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.about-copy, .tool-head, .tools-list, .tool-entry > div,
+.contact-grid > div, .contact-links, .contact-links a > span {
+  min-width: 0;
+}
+.about-copy, .tool-head, .tool-entry, #work .section-intro,
+#wins .section-intro, .contact-links, .footer-inner {
+  overflow-wrap: anywhere;
+}
+#about .section-title, #work .section-title, #wins .section-title,
+.tool-head h2, .contact h2 {
+  overflow-wrap: anywhere;
+}
+#about .section-title em, #work .section-title em, #wins .section-title em {
+  max-width: 100%;
+}
+#about .section-kicker, #toolkit .section-kicker,
+#work .section-kicker, #wins .section-kicker, #contact .section-kicker {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+#about .section-kicker::before, #toolkit .section-kicker::before,
+#work .section-kicker::before, #wins .section-kicker::before,
+#contact .section-kicker::before { flex-shrink: 0; }
+.photo-mat figcaption { flex-wrap: wrap; gap: 6px 12px; line-height: 1.5; }
+.profile-links { flex-wrap: wrap; gap: 8px 23px; }
+.profile-links a { min-height: 44px; padding-block: 10px; }
+.tool-entry { min-width: 0; }
+.tool-no { flex-shrink: 0; }
+.tool-tag { flex-shrink: 0; max-width: 100%; }
+.contact-script { width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.contact-links a { min-height: 52px; }
+.footer-inner { flex-wrap: wrap; gap: 8px 22px; }
+.footer-inner > span { min-width: 0; }
+.footer-inner a, .footer-inner button { min-height: 44px; }
+.footer-inner button { overflow-wrap: anywhere; }
+.footer-inner {
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Preserve the alternating field plates; allow all real copy to reflow. */
+#work .records-project-copy, #work .records-project-image figcaption,
+#work .records-eyebrow, #work .records-project-note,
+#work .records-file-link, #work .records-archive,
+#wins .records-award-heading, #wins .records-award-info,
+#wins .records-distinctions, #wins .records-source-note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#work .records-project h3 { overflow-wrap: anywhere; }
+#work .records-project-image figcaption::after { min-width: 16px; }
+#work .records-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  max-width: 100%;
+  min-height: 44px;
+}
+#work .records-project h3 a { display: inline-block; min-height: 44px; }
+#work .records-archive > summary { min-height: 56px; }
+.records-archive > summary > span:first-child { min-width: 0; }
+.records-archive-total { min-width: 0; }
+.records-search-field { min-width: 0; }
+.records-search-field input {
+  /* Never below 16px: avoids focus zoom on iOS while respecting larger roots. */
+  font-size: max(16px, 1rem);
+  min-width: 0;
+  min-height: 48px;
+  scroll-margin-block: 24px;
+}
+.records-reset { max-width: 100%; overflow-wrap: anywhere; }
+.records-result-count { min-width: 0; overflow-wrap: anywhere; }
+#work .records-repo-meta { min-width: 0; max-width: 22ch; overflow-wrap: anywhere; }
+#work .records-repo > a { min-height: 44px; display: block; padding-block: 8px; }
+#work .records-repo > p { min-width: 0; overflow-wrap: anywhere; }
+#wins .records-podium-panel { min-width: 0; }
+#wins .records-podium-panel h3, #wins .records-podium-caption,
+#wins .records-podium-panel .records-eyebrow { overflow-wrap: anywhere; }
+#wins .records-podium-total { flex-wrap: wrap; }
+#wins .records-podium-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#wins .records-podium-counts > div { min-width: 0; overflow-wrap: anywhere; }
+#wins .records-award-info, #wins .records-distinctions li > div { min-width: 0; }
+#wins .records-award-addendum a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  vertical-align: middle;
+}
+
+/* Tablet: give reading copy a full measure before columns become cramped. */
+@media (max-width: 900px) {
+  .nav-inner { min-height: 66px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact-links { max-width: 42rem; }
+  .tool-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 13px;
+    row-gap: 8px;
+  }
+  /* These are substantive practice labels, not expendable decoration. */
+  .tool-tag {
+    display: inline-flex;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+    white-space: normal;
+  }
+}
+@media (max-width: 800px) {
+  .about { display: flex; flex-direction: column; align-items: stretch; gap: 46px; }
+  .id-figure { width: min(70%, 300px); }
+  .about-copy { max-width: 65ch; }
+  .toolkit { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #wins .records-podium-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #wins .records-podium-chart, #wins .records-podium-counts { min-width: 0; }
+}
+
+/* Small screens: a deliberate two-line masthead, not a shrunken desktop row. */
+@media (max-width: 560px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding-block: 8px 4px;
+    min-height: 0;
+  }
+  .wordmark { justify-self: start; font-size: 30px; }
+  .nav-cta { grid-column: 2; grid-row: 1; margin-left: 0; padding: 9px 12px; }
+  .masthead nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin-left: 0;
+    gap: 0 8px;
+  }
+  .masthead nav a { flex: 1 1 64px; padding-inline: 6px; }
+  .masthead nav a::after { left: 6px; right: 6px; }
+  #about, #work { padding-top: 56px; }
+  #about { padding-bottom: 56px; }
+  #work .records-archive > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1rem;
+    gap: 8px 12px;
+  }
+  #work .records-archive-total { grid-column: 1; grid-row: 2; width: auto; margin: 0; }
+  #work .records-toggle { grid-column: 2; grid-row: 1 / 3; }
+  .records-archive-tools { gap: 12px; }
+  .records-search-field { flex-basis: 100%; max-width: none; }
+  .records-result-count { flex-basis: 100%; margin: 0; }
+  #work .records-repo { padding-left: 34px; }
+  #work .records-row-layer { width: 23px; }
+  #work .records-repo::after { left: 34px; }
+  .contact h2 { font-size: clamp(54px, 14vw, 78px); }
+  .footer-inner { gap: 8px 16px; }
+  .footer-inner > span { width: 100%; line-height: 1.6; }
+  .footer-inner a { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  #wins .records-podium-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #wins .records-podium-panel .records-eyebrow,
+  #wins .records-podium-caption { grid-column: 1; }
+  #wins .records-podium-total { justify-self: start; gap: 16px; }
+  #wins .records-podium-chart { margin-top: 0; }
+  #wins .records-award {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px 12px;
+    min-height: 0;
+  }
+  #wins .records-rank { grid-column: 1; grid-row: 1 / 3; }
+  #wins .records-award-info { grid-column: 2; grid-row: 1; }
+  #wins .records-award time { grid-column: 2; grid-row: 2; text-align: left; padding-top: 0; }
+  #wins .records-distinctions li { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Ultrawide keeps the original bounded layout and scales gutters, not line length. */
+@media (min-width: 1600px) {
+  .about { column-gap: 80px; }
+  .toolkit { column-gap: 80px; }
+  .contact-grid { column-gap: 96px; }
+  #work .records-project .records-project-copy > p:not([class]) { max-width: 40ch; }
+}
+
+/* A tall sticky scorecard is not useful in a shallow landscape viewport.
+   Let it scroll normally; no chart, counts, placements or motion is removed. */
+@media (max-height: 700px) {
+  #wins .records-podium-panel { position: relative; top: auto; }
+}
+@media (max-height: 500px) and (min-width: 561px) {
+  .nav-inner { min-height: 60px; padding-block: 4px; }
+  #about, #work { padding-top: 48px; }
+  #about { padding-bottom: 48px; }
+  .contact-inner { padding-block: 40px; }
+}

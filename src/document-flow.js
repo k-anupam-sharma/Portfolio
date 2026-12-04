@@ -1,3 +1,5 @@
+import { depthAmplitude } from './display-budget.js';
+
 // Unitless coordinates for CSS layers. Each wrapper stays in document flow;
 // only its decorative children are transformed, so their motion never feeds
 // back into the geometry used by this clock.
@@ -18,14 +20,13 @@ export function createDocumentFlow({story, reduced}) {
   const progressBar = document.querySelector('.page-progress');
   const track = document.querySelector('.ticker-track');
   const unit = track.querySelector('.ticker-unit');
-  // Only one unit is semantic; the band is aria-hidden and not focusable.
-  track.append(unit.cloneNode(true), unit.cloneNode(true));
+  // The track is decorative; the parent exposes the complete list to AT.
   const targets = [...document.querySelectorAll('[data-flow]')].map(node => ({node, last: NaN}));
   const cover = document.querySelector('.cover');
   const pin = document.querySelector('.cover-pin');
   const waypoint = document.querySelector('.folio-coordinate');
   const chapters = ['cover','about','toolkit','work','wins','contact'].map(id => document.getElementById(id));
-  let metrics = [], viewport = 1, limit = 1, band = 1, small = false, coverTop = 0, coverHeight = 1, pinHeight = 1;
+  let metrics = [], viewport = 1, limit = 1, band = 1, amplitude = 1, coverTop = 0, coverHeight = 1, pinHeight = 1;
   let dirty = true, previousY = NaN, lastChapter = -1, lastPercent = -1;
   let chapterTops = [];
 
@@ -34,7 +35,12 @@ export function createDocumentFlow({story, reduced}) {
     viewport = Math.max(1, window.innerHeight);
     limit = Math.max(1, document.documentElement.scrollHeight - viewport);
     band = Math.max(1, unit.offsetWidth);
-    small = window.innerWidth <= 680;
+    // Include one extra tile for the maximum scroll translation, including on
+    // ultrawide monitors. No allocations on normal animation frames.
+    const count = Math.max(2, Math.ceil(track.parentElement.clientWidth / band) + 1);
+    while (track.childElementCount < count) track.append(unit.cloneNode(true));
+    while (track.childElementCount > count) track.lastElementChild.remove();
+    amplitude = depthAmplitude(window.innerWidth, viewport, matchMedia('(pointer: coarse)').matches);
     const coverRect = cover.getBoundingClientRect();
     coverTop = coverRect.top + y; coverHeight = cover.offsetHeight; pinHeight = pin.offsetHeight;
     chapterTops = chapters.map(node => node.getBoundingClientRect().top + y);
@@ -55,7 +61,7 @@ export function createDocumentFlow({story, reduced}) {
     if (previousY === y) return;
     previousY = y;
     const pct = clamp(y / limit), calm = reduced();
-    const amount = calm ? 0 : small ? .52 : 1;
+    const amount = calm ? 0 : amplitude;
     style.setProperty('--amp',String(amount));
     style.setProperty('--route-progress',String(round(pct)));
     progressBar.style.transform = `scaleX(${pct})`;

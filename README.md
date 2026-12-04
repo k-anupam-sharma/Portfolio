@@ -19,3 +19,9 @@ The hero, portrait and project illustrations are included in `public/media/` and
 `src/document-flow.js` samples native document scroll once per animation frame. It caches layout extents until a resize, content change or archive disclosure, then feeds one continuous coordinate to the cover rig, paper layers, diagrams, illustration windows, index, award log and final contact spread. Scrolling backwards retraces the same poses. No content navigation depends on scrolling a canvas or swiping a horizontal panel.
 
 The coordinate marks in the outer margin show the current chapter and reading progress. On smaller screens the motion is scaled down; the motion switch and OS preference restore the static reading layout. The computer study draws on [tinyPod’s product storytelling](https://thetinypod.com/); it uses original models, not tinyPod assets or code.
+
+## Display sizes and input
+
+The site uses available space rather than device names. A phone gets a two-row navigation bar and stacked project plates; tablets and laptops gain columns as the content fits. The cover keeps its scroll-driven 3D study when the text, controls and illustration fit the visible area. In a shallow or zoomed view the same three chapters are laid out in reading order. The outer gutters account for screen cutouts and the footer clears the home indicator. Pinch zoom remains enabled.
+
+All five displayed images declare width-based `srcset` candidates and intrinsic dimensions. Smaller WebP variants live in `public/media/responsive/`; the browser picks the best match for its screen and pixel density. The optional workstation limits its drawing-buffer resolution on high-density screens and reduces rendering work on touch devices. When data saver, a very slow connection, or limited memory is reported, the illustration stays in place until the visitor chooses **Inspect in 3D**.

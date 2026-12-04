@@ -1,0 +1,204 @@
+/* Load after choreography/field styles, before responsive.css.
+   The JS probe always measures these pinned rules, including real text wrap. */
+.cover { --cover-vh: 100svh; }
+.cover .model-actions {
+  position: static;
+  transform: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 6px;
+}
+.cover .model-status { top: 0; margin-top: 8px; }
+@media (pointer: coarse) {
+  .cover .inspect-button,
+  .cover .model-actions button,
+  .cover .primary-cta { min-height: 44px; min-width: 44px; }
+}
+.cover.story-enabled .cover-pin {
+  min-height: var(--cover-vh);
+  padding-block: 20px 12px;
+  justify-content: center;
+}
+.cover.story-enabled .cover-grid {
+  min-height: 0;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  column-gap: clamp(12px, 1.8vw, 30px);
+  padding-block: 20px 24px;
+}
+.cover.story-enabled .cover-copy,
+.cover.story-enabled .chapter-copy,
+.cover.story-enabled .workstation { min-width: 0; }
+.cover.story-enabled .chapter-copy { max-width: 100%; }
+.cover.story-enabled .title-block { margin-block: 18px 8px; }
+.cover.story-enabled .title-block h1 {
+  font-size: clamp(4rem, min(9.2vw, calc(var(--cover-vh) * .17)), 10.25rem);
+}
+.cover.story-enabled .byline {
+  font-size: clamp(1.6rem, 2.7vw, 2.8rem);
+  white-space: normal;
+}
+.cover.story-enabled .hero-deck { font-size: clamp(.9375rem, 1.2vw, 1.25rem); }
+.cover.story-enabled .chapter-copy h2 {
+  font-size: clamp(2.8rem, min(5.7vw, calc(var(--cover-vh) * .12)), 6.5rem);
+}
+.cover.story-enabled .chapter-copy > p:last-child {
+  font-size: clamp(1rem, 1.25vw, 1.3125rem);
+  max-width: 38ch;
+}
+.cover.story-enabled .workstation {
+  width: 100%;
+  max-width: 760px;
+  margin: 0;
+  justify-self: center;
+}
+.cover.story-enabled .scene-stage {
+  aspect-ratio: 1.42;
+  max-height: min(580px, calc(var(--cover-vh) * .61));
+}
+.cover.story-enabled .workstation figcaption {
+  margin-inline: 0;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.cover.story-enabled .figure-note { top: -2%; right: 5%; }
+.cover.story-enabled .score-rail {
+  flex-wrap: wrap;
+  margin-block: 4px 12px;
+  font-size: .5625rem;
+}
+.cover.story-enabled .cover-folio {
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  font-size: .5625rem;
+}
+.cover.story-enabled .edition,
+.cover.story-enabled .section-kicker { flex-wrap: wrap; }
+
+/* 681–900 used to inherit a narrow desktop copy column and negative model
+   margins. Give the text real space without needlessly stacking a tablet. */
+@media (min-width: 681px) and (max-width: 900px) {
+  .cover.story-enabled .cover-grid {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    column-gap: 16px;
+    padding-block: 24px;
+  }
+  .cover.story-enabled .title-block h1 { font-size: clamp(4rem, 9.8vw, 5.5rem); }
+  .cover.story-enabled .byline { font-size: clamp(1.55rem, 3.3vw, 1.9rem); }
+  .cover.story-enabled .chapter-copy h2 { font-size: clamp(2.6rem, 5.7vw, 3.3rem); }
+  .cover.story-enabled .chapter-copy > p:last-child { font-size: 1rem; }
+  .cover.story-enabled .scene-stage { aspect-ratio: 1.16; }
+  .cover.story-enabled .figure-note { font-size: 1.25rem; }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .cover.story-enabled .cover-pin { padding-block: 12px 8px; }
+  .cover.story-enabled .cover-grid { padding-block: 14px 20px; }
+  .cover.story-enabled .title-block { margin-block: 14px 7px; }
+  .cover.story-enabled .primary-cta { margin-top: 12px; }
+  .cover.story-enabled .scene-stage { max-height: calc(var(--cover-vh) * .57); }
+}
+
+@media (max-width: 680px) {
+  .cover.story-enabled .cover-pin { justify-content: center; padding-block: 12px 0; }
+  .cover.story-enabled .cover-grid {
+    grid-template-areas: 'copy' 'model';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    /* Reserve room for the chapter's 38px entering/leaving translation. */
+    gap: 32px;
+    padding-block: 8px 10px;
+  }
+  .cover.story-enabled .title-block { margin-block: 10px 0; }
+  .cover.story-enabled .title-block h1 {
+    font-size: clamp(4rem, min(20vw, calc(var(--cover-vh) * .12)), 7.25rem);
+  }
+  .cover.story-enabled .byline { font-size: clamp(1.55rem, 6vw, 2.2rem); margin: 9px 0 5px; }
+  .cover.story-enabled .edition { font-size: .5625rem; gap: 7px; }
+  .cover.story-enabled .hero-deck { font-size: .875rem; }
+  .cover.story-enabled .primary-cta { font-size: .8125rem; padding: 9px 13px; margin-top: 8px; }
+  .cover.story-enabled .chapter-copy { padding-block: 0; width: 100%; }
+  .cover.story-enabled .chapter-copy h2 { font-size: clamp(2.6rem, 12vw, 4.75rem); }
+  .cover.story-enabled .chapter-copy > p:last-child { font-size: .9375rem; margin-top: 12px; }
+  .cover.story-enabled .chapter-copy .section-kicker { margin-bottom: 12px; font-size: .5625rem; }
+  .cover.story-enabled .workstation {
+    max-width: min(100%, calc(var(--cover-vh) * .49), 460px);
+    align-self: center;
+  }
+  .cover.story-enabled .scene-stage { aspect-ratio: 1.75; max-height: none; }
+  .cover.story-enabled .workstation figcaption { margin-top: 0; gap: 6px; }
+  .cover.story-enabled .fig-id { font-size: .5rem; gap: 5px; }
+  .cover.story-enabled .inspect-button { font-size: .625rem; }
+  .cover.story-enabled .figure-note { display: none; }
+  .cover.story-enabled .score-rail { margin-block: 6px; gap: 7px; }
+  .cover.story-enabled .cover-folio { padding-block: 9px; font-size: .5rem; }
+  .cover.story-enabled .cover-folio > span:last-child { display: none; }
+}
+
+/* Content never has to fit a viewport in fallback mode. Keep all three
+   chapters in flow, retain the live 3D controls, and let enlarged text wrap. */
+.cover.story-static .cover-pin { position: relative; min-height: 0; overflow: visible; }
+.cover.story-static .cover-grid { min-height: 0; column-gap: 28px; padding-block: 32px 24px; }
+.cover.story-static .cover-copy,
+.cover.story-static .chapter-copy,
+.cover.story-static .workstation { min-width: 0; }
+.cover.story-static .cover-copy,
+.cover.story-static .chapter-copy { opacity: 1; transform: none !important; }
+.cover.story-static .chapter-copy { max-width: 100%; }
+.cover.story-static .title-block { max-width: 100%; margin-left: 0; }
+.cover.story-static .title-block h1 { font-size: clamp(3rem, 9.6vw, 10.25rem); transform: none; }
+.cover.story-static .title-block h1 span { white-space: normal; overflow-wrap: anywhere; }
+.cover.story-static .hero-deck { font-size: 1rem; overflow-wrap: anywhere; }
+.cover.story-static .primary-cta { max-width: 100%; font-size: .875rem; }
+.cover.story-static .byline { white-space: normal; font-size: clamp(1.65rem, 3vw, 2.8rem); }
+.cover.story-static .edition,
+.cover.story-static .section-kicker { flex-wrap: wrap; }
+.cover.story-static .chapter-copy h2 { font-size: clamp(1.625rem, 2.7vw, 2.625rem); overflow-wrap: anywhere; }
+.cover.story-static .chapter-copy > p:last-child { font-size: 1rem; overflow-wrap: anywhere; }
+.cover.story-static .workstation { width: 100%; margin: 0; max-width: 760px; }
+.cover.story-static .scene-stage { max-height: none; }
+.cover.story-static .workstation figcaption { margin-inline: 0; flex-wrap: wrap; }
+.cover.story-static .cover-folio { flex-wrap: wrap; gap: 12px; }
+@media (max-width: 900px) {
+  .cover.story-static .cover-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .cover.story-static .cover-copy { order: 0; }
+  .cover.story-static .workstation { order: 1; max-width: 560px; align-self: center; }
+  .cover.story-static .chapter-mid { order: 2; }
+  .cover.story-static .chapter-last { order: 3; }
+  .cover.story-static .title-block h1 { font-size: clamp(3rem, 18vw, 7.25rem); }
+}
+
+/* Probe stays outside normal flow and paint. It has natural, not 100vh,
+   height and neutral transforms regardless of the live scroll position. */
+.cover.story-fit-probe {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  contain: layout style;
+  z-index: -100;
+}
+.cover.story-fit-probe::after { display: none !important; }
+.cover.story-fit-probe .cover-pin {
+  position: relative !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.cover.story-fit-probe .cover-grid { min-height: 0 !important; }
+.cover.story-fit-probe .cover-copy,
+.cover.story-fit-probe .chapter-copy,
+.cover.story-fit-probe .byline,
+.cover.story-fit-probe .scene-poster,
+.cover.story-fit-probe .scene-poster img { transform: none !important; }
+.cover.story-fit-probe .chapter-copy { opacity: 1 !important; }
+
+@media (pointer: coarse) {
+  .cover .cover-folio a { min-height: 44px; padding-inline: 4px; }
+  .cover .cover-folio { padding-block: 0; }
+}
