@@ -67,7 +67,9 @@ body.field-art-ready.flow-on:not(.nomotion) footer { background-position: 0 var(
 
 /* The registration sheet sits below the portrait; both are independent depths. */
 .field-art-ready .id-figure { isolation: isolate; }
-.field-registration { position: absolute; inset: -14px -18px 31px 12px; z-index: -1; }
+.field-registration {
+  /* Keep the rotated paper from creating a sideways pan in mobile WebKit. */
+  overflow: hidden; overflow: clip; position: absolute; inset: -14px -18px 31px 12px; z-index: -1; }
 .field-registration__paper {
   position: relative; height: 100%; min-height: 245px; transform: rotate(7deg);
   background: #eae7dc; border: 1px solid #aaa696;
