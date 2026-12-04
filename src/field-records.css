@@ -1,0 +1,286 @@
+/* Field records. Loaded AFTER records.css, styles.css and choreography.css.
+   Only stable [data-flow] wrappers are sampled; their descendants move.
+   --phase: -1…1, --local: 0…1, --focus: 0…1, --amp: 0/.5/1.
+   No motion exists outside body.flow-on. Notes and interactive text never move. */
+#work, #wins { --field-red: #b7351f; }
+#work .records-featured {
+  display: block;
+  margin-top: clamp(32px, 4vw, 64px);
+}
+#work .records-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 82px);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(38px, 5vw, 72px) 0;
+  border-top: 1px solid var(--ink);
+}
+#work .records-project:last-child { border-bottom: 1px solid var(--ink); }
+#work .records-project:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+#work .records-project:nth-child(even) .records-project-image { grid-column: 2; grid-row: 1; }
+#work .records-project:nth-child(even) .records-project-copy { grid-column: 1; grid-row: 1; }
+#work .records-project-image {
+  position: relative;
+  margin: 0;
+  padding: 14px 14px 0;
+  min-width: 0;
+  transition: none;
+}
+#work .records-project-image .project-window {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: 0;
+  aspect-ratio: 1.42;
+  background: #dedcd1;
+  border: 1px solid var(--ink);
+  z-index: 1;
+  transform: none;
+}
+#work .records-project-image .project-window img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+  transform: none;
+  clip-path: none;
+  will-change: auto;
+}
+#work .records-registration {
+  position: absolute;
+  inset: 0 28px 48px 0;
+  border: 1px solid var(--field-red);
+  pointer-events: none;
+  z-index: 0;
+}
+#work .records-registration::before, #work .records-registration::after {
+  content: '+';
+  position: absolute;
+  color: var(--field-red);
+  font: 24px/1 var(--mono);
+  background: var(--paper);
+}
+#work .records-registration::before { top: -12px; left: -8px; }
+#work .records-registration::after { bottom: -12px; right: -8px; }
+#work .records-plate-number {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: -23px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(46px, 5vw, 80px)/1 var(--display);
+  letter-spacing: -.08em;
+  pointer-events: none;
+}
+#work .records-plate-number small { color: var(--field-red); font: 10px/1.4 var(--mono); letter-spacing: 0; }
+#work .records-plate-scale {
+  position: absolute;
+  right: 0;
+  top: 70px;
+  bottom: 55px;
+  width: 7px;
+  background: repeating-linear-gradient(to bottom, var(--field-red) 0 1px, transparent 1px 12px);
+  pointer-events: none;
+  z-index: 2;
+}
+#work .records-project-image figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 3;
+  padding-block: 10px 2px;
+  margin-top: 0;
+  font: 10px/1.6 var(--mono);
+  letter-spacing: .075em;
+}
+#work .records-project-image figcaption::after { content: ''; height: 1px; flex: 1; background: var(--line); }
+#work .records-project-copy { display: block; min-width: 0; padding-block: 12px; }
+#work .records-project .records-eyebrow { min-height: 0; max-width: 37ch; margin-bottom: 20px; font-size: 10px; color: var(--field-red); }
+#work .records-project h3 { font: 400 clamp(30px, 3.5vw, 57px)/1.04 var(--display); letter-spacing: -.065em; margin-bottom: 22px; overflow-wrap: break-word; }
+#work .records-project h3 a span { font-size: .45em; }
+#work .records-project .records-project-copy > p:not([class]) { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.7; max-width: 38ch; margin-bottom: 0; }
+#work .records-project .records-project-note { font-size: 12px; line-height: 1.65; margin: 20px 0; max-width: 40ch; }
+#work .records-project .records-file-link { margin-top: 22px; font-size: 11px; padding-block: 8px; }
+
+/* Expanded index: an ink register moves inside the gutter, never the name. */
+#work .records-archive { margin-top: clamp(32px, 4vw, 60px); }
+#work .records-archive > summary { position: relative; isolation: isolate; padding-block: 22px; }
+#work .records-archive > summary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--field-red);
+  pointer-events: none;
+  transform: none;
+}
+#work .records-archive-content { position: relative; }
+#work .records-repo { isolation: isolate; padding-block: 22px; padding-left: 52px; }
+#work .records-repo::before { top: 24px; z-index: 2; }
+#work .records-row-layer {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 34px;
+  z-index: -1;
+  pointer-events: none;
+  border-right: 1px solid #b7351f45;
+  background: repeating-linear-gradient(0deg, #b7351f12 0 1px, transparent 1px 6px);
+}
+#work .records-repo::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--field-red);
+  pointer-events: none;
+  opacity: .25;
+  transform: none;
+  transform-origin: left;
+}
+#work .records-repo > a, #work .records-repo-meta, #work .records-repo > p { position: relative; z-index: 1; }
+#work .records-repo > a { font-size: 15px; }
+#work .records-repo > p { max-width: 88ch; font-size: 13px; line-height: 1.7; }
+
+/* Actual podium counts: 4 / 3 / 2. The rows are deliberately not pinned. */
+#wins .records-award-layout { display: grid; grid-template-columns: minmax(240px, .7fr) minmax(0, 1.7fr); gap: clamp(32px, 6vw, 96px); margin-top: 44px; align-items: start; }
+#wins .records-podium-panel {
+  position: sticky;
+  top: 32px;
+  isolation: isolate;
+  padding: 24px;
+  border: 1px solid var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 19px 19px;
+}
+#wins .records-score-registration { position: absolute; inset: 10px -10px -10px 10px; border: 1px solid var(--field-red); z-index: -1; pointer-events: none; }
+#wins .records-podium-panel .records-eyebrow { font-size: 9px; margin-bottom: 20px; }
+#wins .records-podium-panel h3 { font: 400 clamp(28px, 3.1vw, 46px)/1.03 var(--display); letter-spacing: -.055em; margin: 0; }
+#wins .records-podium-total { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+#wins .records-podium-total strong { font: 400 clamp(76px, 8vw, 114px)/.95 var(--display); letter-spacing: -.085em; color: var(--field-red); }
+#wins .records-podium-total > span { font: 10px/1.6 var(--mono); }
+#wins .records-podium-chart { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px; height: 88px; margin: 22px 0 14px; border-bottom: 1px solid var(--ink); }
+#wins .podium-bar { display: block; border: 1px solid var(--field-red); border-bottom: 0; background: repeating-linear-gradient(-45deg, #b7351f25 0 1px, transparent 1px 6px); transform: none; transform-origin: bottom; }
+#wins .podium-first { height: 80px; background-color: #b7351f15; }
+#wins .podium-second { height: 60px; }
+#wins .podium-third { height: 40px; }
+#wins .records-podium-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+#wins .records-podium-counts > div { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+#wins .records-podium-counts dt { font: 9px/1.5 var(--mono); }
+#wins .records-podium-counts dd { margin: 4px 0 0; font: 400 27px/1.1 var(--display); letter-spacing: -.06em; }
+#wins .records-podium-caption { font: 9px/1.7 var(--mono); margin-top: 18px; }
+#wins .records-award-ledger { min-width: 0; }
+#wins .records-award-ledger .records-award-heading { margin-top: 0; padding: 14px 0 20px; }
+#wins .records-award-heading h3 { font-size: 20px; }
+#wins .records-award, #wins .records-distinctions > li { position: relative; isolation: isolate; align-items: start; }
+#wins .records-award { grid-template-columns: 64px minmax(0, 1fr) 34px; gap: 20px; padding: 26px 0; min-height: 116px; transition: none; }
+#wins .records-award:hover { background: transparent; }
+#wins .records-rank { position: relative; z-index: 1; padding-top: 5px; font-size: 42px; }
+#wins .records-award-layer { position: absolute; top: 17px; left: -6px; width: 67px; height: 64px; border: 1px solid #b7351f55; background: repeating-linear-gradient(-45deg, #b7351f0d 0 1px, transparent 1px 7px); z-index: -1; pointer-events: none; }
+#wins .records-award::after, #wins .records-distinctions > li::after { content: ''; position: absolute; left: 84px; right: 0; bottom: 0; height: 2px; background: var(--field-red); transform: none; opacity: .2; transform-origin: left; pointer-events: none; }
+#wins .records-award-info { position: relative; z-index: 1; }
+#wins .records-award-info h4 { font-size: clamp(16px, 1.3vw, 20px); letter-spacing: -.025em; line-height: 1.35; }
+#wins .records-award-info p { font-size: 12px; line-height: 1.7; }
+#wins .records-award-info p.records-award-addendum { font-size: 10px; max-width: 64ch; }
+#wins .records-award time { padding-top: 5px; font-size: 10px; }
+#wins .records-distinction-heading { margin-top: 48px; }
+#wins .records-distinctions > li { padding-block: 24px; }
+#wins .records-distinction-layer { position: absolute; top: 15px; left: 0; bottom: 15px; width: 108px; border-left: 2px solid #b7351f70; background: repeating-linear-gradient(0deg, #b7351f0b 0 1px, transparent 1px 7px); z-index: -1; pointer-events: none; }
+#wins .records-distinction-rank { padding-left: 10px; }
+#wins .records-distinctions > li::after { left: 136px; }
+
+/* A single shared timeline, opposing depths. No sampled node is transformed. */
+body.flow-on #work .records-project-image .project-window { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -30px), 0); }
+body.flow-on #work .records-project-image .project-window img { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 7%), 0) scale(calc(1 + var(--amp, 1) * .18)); }
+body.flow-on #work .records-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 18px), calc(var(--phase, 0) * var(--amp, 1) * 32px), 0); }
+body.flow-on #work .records-plate-number { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -16px), calc(var(--phase, 0) * var(--amp, 1) * -44px), 0); }
+body.flow-on #work .records-plate-scale { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 22px), 0); }
+body.flow-on #work .records-project:nth-child(even) .records-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -18px), calc(var(--phase, 0) * var(--amp, 1) * 32px), 0); }
+body.flow-on #work .records-archive > summary::after { transform: scaleX(calc(1 - var(--amp, 1) * .75 + var(--local, 0) * var(--amp, 1) * .75)); }
+body.flow-on #work .records-row-layer { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 16px), 0); }
+body.flow-on #work .records-repo::after { transform: scaleX(calc(1 - var(--amp, 1) * .92 + var(--focus, 0) * var(--amp, 1) * .92)); opacity: calc(.25 - var(--amp, 1) * .1 + var(--focus, 0) * var(--amp, 1) * .5); }
+body.flow-on #wins .records-score-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -12px), calc(var(--phase, 0) * var(--amp, 1) * 20px), 0); }
+body.flow-on #wins .records-podium-chart { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -10px), 0); }
+body.flow-on #wins .records-award-layer { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 7px), calc(var(--phase, 0) * var(--amp, 1) * 20px), 0); }
+body.flow-on #wins .records-award::after, body.flow-on #wins .records-distinctions > li::after { transform: scaleX(calc(1 - var(--amp, 1) * .88 + var(--focus, 0) * var(--amp, 1) * .88)); opacity: calc(.2 - var(--amp, 1) * .1 + var(--focus, 0) * var(--amp, 1) * .55); }
+body.flow-on #wins .records-distinction-layer { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -14px), 0); }
+
+@media (max-width: 800px) {
+  #work .records-project, #work .records-project:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 36px; }
+  #work .records-project:nth-child(even) .records-project-image, #work .records-project:nth-child(even) .records-project-copy { grid-column: 1; grid-row: auto; }
+  #work .records-project-image { padding: 12px 10px 0; }
+  #work .records-project-image .project-window { aspect-ratio: 1.42; }
+  #work .records-plate-number { top: -14px; font-size: clamp(44px, 10vw, 66px); }
+  #work .records-registration { inset: 0 22px 42px 0; }
+  #work .records-project-copy { padding-top: 0; }
+  #work .records-project .records-eyebrow { max-width: none; margin-bottom: 12px; font-size: 9px; }
+  #work .records-project h3 { font-size: clamp(30px, 6.8vw, 48px); margin-bottom: 14px; }
+  #work .records-project .records-project-copy > p:not([class]) { max-width: 58ch; font-size: 15px; line-height: 1.65; }
+  #work .records-project .records-project-note { margin-block: 16px; }
+  #work .records-project .records-file-link { margin-top: 14px; }
+  #wins .records-award-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #wins .records-podium-panel { position: relative; top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; padding: 20px; }
+  #wins .records-podium-panel .records-eyebrow { grid-column: 1 / -1; margin: 0; }
+  #wins .records-podium-panel h3 { font-size: clamp(28px, 6vw, 40px); }
+  #wins .records-podium-total { margin: 0; justify-self: end; gap: 10px; }
+  #wins .records-podium-total strong { font-size: clamp(64px, 14vw, 90px); }
+  #wins .records-podium-chart { margin: 4px 0 0; height: 82px; }
+  #wins .records-podium-counts { align-self: end; }
+  #wins .records-podium-counts dt { font-size: 8px; }
+  #wins .records-podium-caption { grid-column: 1 / -1; margin-top: 0; }
+  #wins .records-award { padding-block: 24px; }
+}
+@media (max-width: 700px) {
+  #work .records-repo { grid-template-columns: minmax(0, 1fr); padding-left: 38px; }
+  #work .records-row-layer { width: 25px; }
+  #work .records-repo::after { left: 38px; }
+  #work .records-repo-meta { justify-content: flex-start; }
+  #wins .records-award { grid-template-columns: 46px minmax(0, 1fr) 28px; gap: 12px; }
+  #wins .records-rank { font-size: 32px; }
+  #wins .records-rank > span { font-size: 9px; }
+  #wins .records-award-layer { left: -4px; width: 48px; height: 54px; top: 17px; }
+  #wins .records-award::after { left: 58px; }
+  #wins .records-award-info h4 { font-size: 15px; }
+  #wins .records-award time { font-size: 9px; }
+  #wins .records-distinction-layer { width: 95px; height: 24px; bottom: auto; }
+  #wins .records-distinctions > li::after { left: 0; }
+  #wins .records-distinction-heading { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.flow-on #work .records-project-image .project-window,
+  body.flow-on #work .records-project-image .project-window img,
+  body.flow-on #work .records-registration,
+  body.flow-on #work .records-project:nth-child(even) .records-registration,
+  body.flow-on #work .records-plate-number,
+  body.flow-on #work .records-plate-scale,
+  body.flow-on #work .records-archive > summary::after,
+  body.flow-on #work .records-row-layer,
+  body.flow-on #work .records-repo::after,
+  body.flow-on #wins .records-score-registration,
+  body.flow-on #wins .records-podium-chart,
+  body.flow-on #wins .records-award-layer,
+  body.flow-on #wins .records-award::after,
+  body.flow-on #wins .records-distinctions > li::after,
+  body.flow-on #wins .records-distinction-layer { transform: none !important; will-change: auto; }
+}
+@media print {
+  #wins .records-podium-panel { position: relative; top: auto; }
+  #work .records-project, #wins .records-award, #wins .records-distinctions > li { break-inside: avoid; }
+}

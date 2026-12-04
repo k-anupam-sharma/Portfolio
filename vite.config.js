@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
-const sections = ['work', 'wins', 'spline'];
+const sections = ['work', 'wins'];
 export default defineConfig({
   appType:'mpa',
   server: {host:'0.0.0.0',port:3000,strictPort:true,allowedHosts:true},

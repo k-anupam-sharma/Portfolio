@@ -1,16 +1,11 @@
 # Portfolio outcomes
-- [x] A graph-paper page with oversized black typography, handwritten red accents and retro hardware, following the reference.
-- [x] Interactive red retro computer and robot models that respond to the pointer, plus a 3D cursor and touch-friendly controls.
-- [x] One complete smooth scroll from introduction to contact with no snap, wheel traps, or pauses; scroll-linked effects informed by Vengence UI and MotionSites; a reduced-motion mode that never hides content.
-- [x] About Kamakhya, a third-year CSE (AIML) student, and his toolkit: RAG, agentic workflows, AI for medicine and law, augmented reality, IoT, and digital asset protection.
-- [x] Nine podium finishes and three additional distinctions with placement, event, year and venue.
-- [x] Featured work and an archive of all 27 public GitHub repositories with source links, available descriptions and fork labels.
-- [x] Contact section linking directly to LinkedIn and GitHub.
-- [x] Read-only implementation review and delivery checkpoint.
 
-## Scroll and Spline update
-- [ ] Exact templates from the signed-in Spline catalog: awaiting the owner’s published Spline player URLs.
-- [x] Interim: two explicitly credited first-party Spline documentation demos, each with an in-page player and source link.
-- [x] Replace subtle effects with a tinyPod-inspired, scroll-scrubbed product sequence, model transforms, and visible depth parallax, without trapping normal page scrolling.
-- [x] Keep the current portfolio content intact; preserve touch navigation, reduced motion, and readable WebGL fallbacks.
-- [x] Check the integrated build and save the updated version.
+- [x] Reference-led graph paper, retro computer and robot, red handwritten accents, pointer and keyboard controls, and a fallback illustration.
+- [x] Engineering profile, toolkit, 27 GitHub repositories, nine podium placements, three additional distinctions, and professional contact links.
+
+## Full-page parallax edition
+
+- [x] Remove the third-party demo section, its navigation, players, styles and imports.
+- [x] Drive the cover, ticker, profile, toolkit, all three projects, repository archive, awards, contact and footer with a shared continuous document-scroll timeline and layered foreground/background motion.
+- [x] Keep all substantive content in normal reading order. Provide responsive motion amplitudes, no scroll traps, and a static reduced-motion mode.
+- [x] Verify the rebuild and progress across the page; checkpoint the result and sync the intended changes to GitHub main without rewriting history.

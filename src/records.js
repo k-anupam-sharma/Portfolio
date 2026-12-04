@@ -25,6 +25,7 @@ export function initRecords() {
       if (matches) visible += 1;
     });
     empty.hidden = visible !== 0;
+    work.dispatchEvent(new CustomEvent('portfolio:layout', {bubbles:true}));
     reset.hidden = input.value.length === 0;
     clearTimeout(announcementTimer);
     const announce = () => {
