@@ -1,0 +1,12 @@
+/* Motion remains discoverable before the first swipe. No custom dropdown or
+   gesture handler: the OS supplies the native picker and keyboard behavior. */
+.motion-choice { display:none; }
+.motion-ready .motion-choice { display:inline-flex; align-items:center; flex:none; min-width:0; font:500 10px/1.25 var(--mono); }
+.motion-choice select { color:var(--ink); background:var(--paper); border:1px solid #8e887d; border-radius:3px; font:inherit; padding:7px 4px; max-width:100%; cursor:pointer; }
+.motion-choice select:focus-visible { outline:2px solid #ab3421; outline-offset:3px; }
+@media(pointer:coarse){ .motion-choice select { min-height:44px; } }
+@media(max-width:560px){ .masthead nav a { flex:1 1 0; } .masthead .motion-choice{ margin-left:auto; } .masthead nav{column-gap:5px;} }
+@media(max-width:359px){ .masthead nav {column-gap:2px;} .masthead nav a {padding-inline:2px;white-space:nowrap;} .motion-choice select {padding-inline:1px;} }
+/* A single registration stroke; the content is readable even on frame zero. */
+body[data-motion-mode="full"] .cover-copy .edition-mark { animation:register-mark .7s ease-out both; }
+@keyframes register-mark { from { transform:translateX(-9px) rotate(-45deg) scale(.65); } to { transform:translateX(0) rotate(-5deg) scale(1); } }

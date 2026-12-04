@@ -14,7 +14,7 @@ export function sampleSurface(y, viewport, top, height, limit = Infinity) {
 }
 const round = n => Number(n.toFixed(4));
 
-export function createDocumentFlow({story, reduced}) {
+export function createDocumentFlow({story, reduced, strength = () => 1}) {
   const body = document.body;
   const style = body.style;
   const progressBar = document.querySelector('.page-progress');
@@ -61,7 +61,7 @@ export function createDocumentFlow({story, reduced}) {
     if (previousY === y) return;
     previousY = y;
     const pct = clamp(y / limit), calm = reduced();
-    const amount = calm ? 0 : amplitude;
+    const amount = calm ? 0 : amplitude * strength();
     style.setProperty('--amp',String(amount));
     style.setProperty('--route-progress',String(round(pct)));
     progressBar.style.transform = `scaleX(${pct})`;
@@ -82,6 +82,7 @@ export function createDocumentFlow({story, reduced}) {
       const value=round(phase);
       if(record.last===value)continue;
       const css=record.node.style;
+      css.setProperty('--depth',String(round(phase * amount)));
       css.setProperty('--phase',String(value));css.setProperty('--local',String(round(local)));css.setProperty('--focus',String(round(focus)));
       record.last=value;
     }
@@ -90,7 +91,7 @@ export function createDocumentFlow({story, reduced}) {
   function invalidate(){dirty=true;}
   function setMode(){
     body.classList.toggle('flow-on',!reduced());
-    if(reduced()) for(const {node} of targets){for(const name of ['--phase','--local','--focus'])node.style.removeProperty(name);}
+    if(reduced()) for(const {node} of targets){for(const name of ['--phase','--depth','--local','--focus'])node.style.removeProperty(name);}
     invalidate();render();
   }
   return {render,invalidate,setMode};

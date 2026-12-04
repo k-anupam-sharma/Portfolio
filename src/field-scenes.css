@@ -1,8 +1,9 @@
 /* FIELD SCENES — load last, after base, records and choreography styles.
    Shared body controller: --far-y / --near-y = lengths in a seamless 152px band;
-   --route-progress = 0..1; --amp = 1 desktop, .5 mobile, 0 reduced.
+   --route-progress = 0..1; --amp = shared controller amplitude, gentler on mobile/system reduce.
    Stable [data-flow] roots supply --phase (-1 entering / +1 exiting),
-   --local (0..1) and --focus (0..1, strongest at viewport centre).
+   --depth = phase × amplitude, pre-scaled by JS; --local (0..1) and
+   --focus (0..1, strongest at viewport centre).
    Only visual children move. No transitions, autonomous loops or hidden copy. */
 body.field-art-ready {
   isolation: isolate;
@@ -37,8 +38,8 @@ body.field-art-ready {
 .field-edge { position: absolute; top: 0; bottom: 0; width: 64px; height: 100%; opacity: .46; stroke: currentColor; stroke-width: 1; }
 .field-edge--left { left: 4px; }
 .field-edge--right { right: 4px; }
-body.flow-on .field-plane--far { transform: translate3d(0, var(--far-y, 0px), 0); }
-body.flow-on .field-plane--near { transform: translate3d(0, var(--near-y, 0px), 0); }
+body.flow-on:not(.nomotion) .field-plane--far { transform: translate3d(0, var(--far-y, 0px), 0); }
+body.flow-on:not(.nomotion) .field-plane--near { transform: translate3d(0, var(--near-y, 0px), 0); }
 
 /* Opaque cover/contact sheets continue both coordinates instead of restarting. */
 .field-art-ready .cover-pin,
@@ -51,7 +52,7 @@ body.flow-on .field-plane--near { transform: translate3d(0, var(--near-y, 0px), 
   background-size: 152px 152px, 152px 152px, 38px 38px, 38px 38px;
   background-position: center 0;
 }
-body.field-art-ready.flow-on .cover-pin {
+body.field-art-ready.flow-on:not(.nomotion) .cover-pin {
   background-position: center var(--near-y, 0px), center var(--near-y, 0px),
     center var(--far-y, 0px), center var(--far-y, 0px);
 }
@@ -60,8 +61,8 @@ body.field-art-ready.flow-on .cover-pin {
   background-image: linear-gradient(var(--field-fine) 1px, transparent 1px);
   background-size: 38px 38px;
 }
-body.field-art-ready.flow-on .masthead,
-body.field-art-ready.flow-on footer { background-position: 0 var(--far-y, 0px); }
+body.field-art-ready.flow-on:not(.nomotion) .masthead,
+body.field-art-ready.flow-on:not(.nomotion) footer { background-position: 0 var(--far-y, 0px); }
 .field-art-ready .about, .field-art-ready .toolkit { position: relative; }
 
 /* The registration sheet sits below the portrait; both are independent depths. */
@@ -83,18 +84,18 @@ body.field-art-ready.flow-on footer { background-position: 0 var(--far-y, 0px); 
 }
 .field-registration__caption { top: 9px; }
 .field-registration__foot { bottom: 8px; }
-body.flow-on .field-registration__paper {
-  transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 12px),
-    calc(var(--phase, 0) * var(--amp, 1) * 56px), 0)
-    rotate(calc(7deg + var(--phase, 0) * var(--amp, 1) * 3deg));
+body.flow-on:not(.nomotion) .field-registration__paper {
+  transform: translate3d(calc(var(--depth, 0) * 12px),
+    calc(var(--depth, 0) * 56px), 0)
+    rotate(calc(7deg + var(--depth, 0) * 3deg));
 }
-body.flow-on .about .photo-mat {
-  transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -7px),
-    calc(var(--phase, 0) * var(--amp, 1) * -38px), 0)
-    rotate(calc(-5deg + var(--phase, 0) * var(--amp, 1) * -2deg));
+body.flow-on:not(.nomotion) .about .photo-mat {
+  transform: translate3d(calc(var(--depth, 0) * -7px),
+    calc(var(--depth, 0) * -38px), 0)
+    rotate(calc(-5deg + var(--depth, 0) * -2deg));
 }
-body.flow-on .field-profile-title {
-  transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -9px), 0);
+body.flow-on:not(.nomotion) .field-profile-title {
+  transform: translate3d(0, calc(var(--depth, 0) * -9px), 0);
 }
 
 /* A small working diagram, not another card or an animated dashboard. */
@@ -108,14 +109,14 @@ body.flow-on .field-profile-title {
 .field-circuit__labels { color: #7b7465; font: 500 7px var(--mono); letter-spacing: .08em; }
 .field-circuit__legend { display: flex; align-items: center; gap: 7px; margin-top: 4px; font: 500 7px/1.5 var(--mono); letter-spacing: .08em; color: #80786a; }
 .field-circuit__legend i { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
-body.flow-on .field-circuit__visual {
-  transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 11px),
-    calc(var(--phase, 0) * var(--amp, 1) * 25px), 0);
+body.flow-on:not(.nomotion) .field-circuit__visual {
+  transform: translate3d(calc(var(--depth, 0) * 11px),
+    calc(var(--depth, 0) * 25px), 0);
 }
-body.flow-on .field-circuit__signal { stroke-dashoffset: calc(var(--local, .5) * -1); }
-body.flow-on .field-circuit__node { opacity: calc(.4 + var(--focus, 0) * .6); }
-body.flow-on .tool-head h2 { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -12px), 0); }
-body.flow-on .field-practice-copy { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -7px), 0); }
+body.flow-on:not(.nomotion) .field-circuit__signal { stroke-dashoffset: calc(var(--local, .5) * -1); }
+body.flow-on:not(.nomotion) .field-circuit__node { opacity: calc(.4 + var(--focus, 0) * .6); }
+body.flow-on:not(.nomotion) .tool-head h2 { transform: translate3d(0, calc(var(--depth, 0) * -12px), 0); }
+body.flow-on:not(.nomotion) .field-practice-copy { transform: translate3d(0, calc(var(--depth, 0) * -7px), 0); }
 
 /* Dispatch: a generous single red gesture behind the actual invitation. */
 .field-art-ready .contact { position: relative; isolation: isolate; overflow: clip;
@@ -125,7 +126,7 @@ body.flow-on .field-practice-copy { transform: translate3d(0, calc(var(--phase, 
     linear-gradient(90deg, #ffffff04 1px, transparent 1px);
   background-size: 152px 152px, 152px 152px, 38px 38px, 38px 38px;
 }
-body.field-art-ready.flow-on .contact {
+body.field-art-ready.flow-on:not(.nomotion) .contact {
   background-position: center var(--near-y, 0px), center var(--near-y, 0px),
     center var(--far-y, 0px), center var(--far-y, 0px);
 }
@@ -141,12 +142,13 @@ body.field-art-ready.flow-on .contact {
 .field-art-ready .contact-script { position: relative; background: #22211eef; }
 .field-art-ready .contact-links a { position: relative; background: #22211ef2; padding-inline: 12px; margin-inline: -12px; }
 .field-art-ready .contact-links a:hover { color: #ff9a80; }
-body.flow-on .field-dispatch__visual {
-  transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 125px + var(--route-progress, 0) * var(--amp, 1) * 22px),
-    calc(var(--phase, 0) * var(--amp, 1) * -68px), 0)
-    rotate(calc(-7deg + var(--phase, 0) * var(--amp, 1) * -8deg));
+body.flow-on:not(.nomotion) .field-dispatch__visual {
+  --dispatch-route: calc(var(--route-progress, 0) * var(--amp, 1));
+  transform: translate3d(calc(var(--depth, 0) * 125px + var(--dispatch-route) * 22px),
+    calc(var(--depth, 0) * -68px), 0)
+    rotate(calc(-7deg + var(--depth, 0) * -8deg));
 }
-body.flow-on .contact h2 { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 14px), 0); }
+body.flow-on:not(.nomotion) .contact h2 { transform: translate3d(0, calc(var(--depth, 0) * 14px), 0); }
 
 /* Sampled roots never transform: neutralize legacy .motion/detail transforms.
    This also prevents a measurement/transform feedback loop in the timeline. */
@@ -173,9 +175,9 @@ body.field-art-ready .contact-links[data-flow], body.field-art-ready .contact-gr
   .field-dispatch__visual { color: #e55339; }
   .field-dispatch__label, .field-dispatch__measure { display: none; }
   /* Retain tangible opposing depths even with the shared mobile amplitude .5. */
-  body.flow-on .field-registration__paper { transform: translate3d(calc(var(--phase, 0) * var(--amp, .5) * 15px), calc(var(--phase, 0) * var(--amp, .5) * 64px), 0) rotate(calc(7deg + var(--phase, 0) * var(--amp, .5) * 4deg)); }
-  body.flow-on .about .photo-mat { transform: translate3d(calc(var(--phase, 0) * var(--amp, .5) * -8px), calc(var(--phase, 0) * var(--amp, .5) * -40px), 0) rotate(calc(-5deg - var(--phase, 0) * var(--amp, .5) * 2deg)); }
-  body.flow-on .field-dispatch__visual { transform: translate3d(calc(var(--phase, 0) * var(--amp, .5) * 146px), calc(var(--phase, 0) * var(--amp, .5) * -80px), 0) rotate(calc(-7deg - var(--phase, 0) * var(--amp, .5) * 9deg)); }
+  body.flow-on:not(.nomotion) .field-registration__paper { transform: translate3d(calc(var(--depth, 0) * 15px), calc(var(--depth, 0) * 64px), 0) rotate(calc(7deg + var(--depth, 0) * 4deg)); }
+  body.flow-on:not(.nomotion) .about .photo-mat { transform: translate3d(calc(var(--depth, 0) * -8px), calc(var(--depth, 0) * -52px), 0) rotate(calc(-5deg - var(--depth, 0) * 2deg)); }
+  body.flow-on:not(.nomotion) .field-dispatch__visual { transform: translate3d(calc(var(--depth, 0) * 146px), calc(var(--depth, 0) * -80px), 0) rotate(calc(-7deg - var(--depth, 0) * 9deg)); }
 }
 
 /* Removing flow-on is a complete native-layout fallback, even with stale vars. */
@@ -195,26 +197,19 @@ body.field-art-ready.nomotion .field-dispatch__visual { transform: rotate(-7deg)
 body.field-art-ready.nomotion .field-circuit__visual,
 body.field-art-ready.nomotion .field-practice-copy,
 body.field-art-ready.nomotion .field-profile-title { transform: none !important; }
+body.field-art-ready.nomotion .about .photo-mat { transform: rotate(-5deg) !important; }
+body.field-art-ready.nomotion .tool-head h2,
+body.field-art-ready.nomotion .contact h2 { transform: none !important; }
 body.field-art-ready.nomotion .field-circuit__signal { stroke-dashoffset: 0; }
+body.field-art-ready.nomotion .field-circuit__node { opacity: 1; }
 body.field-art-ready.nomotion .cover-pin, body.field-art-ready.nomotion .contact,
 body.field-art-ready.nomotion .masthead, body.field-art-ready.nomotion footer { background-position: center 0 !important; }
-@media (prefers-reduced-motion: reduce) {
-  body.field-art-ready .field-plane, body.field-art-ready .field-circuit__visual,
-  body.field-art-ready .field-practice-copy, body.field-art-ready .field-profile-title,
-  body.field-art-ready .tool-head h2, body.field-art-ready .contact h2 { transform: none !important; }
-  body.field-art-ready .field-registration__paper { transform: rotate(7deg) !important; }
-  body.field-art-ready .about .photo-mat { transform: rotate(-5deg) !important; }
-  body.field-art-ready .field-dispatch__visual { transform: rotate(-7deg) !important; }
-  body.field-art-ready .cover-pin, body.field-art-ready .contact,
-  body.field-art-ready .masthead, body.field-art-ready footer { background-position: center 0 !important; }
-  body.field-art-ready .field-circuit__signal { stroke-dashoffset: 0 !important; }
-}
 
 /* The last stroke finishes exactly when the visitor reaches the bottom. */
 .field-art-ready footer { position: relative; }
-body.flow-on footer::before {
+body.flow-on:not(.nomotion) footer::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 2px;
   background: var(--red); transform-origin: left; transform: scaleX(var(--local, 0));
   pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) { body.flow-on footer::before { display: none; } }
+body.nomotion footer::before { display: none; }

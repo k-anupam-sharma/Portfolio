@@ -7,7 +7,8 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Kamakhya Anupam Sharma — Engineer’s Portfolio"><meta property="og:site_name" content="KAS. Portfolio"><meta property="og:description" content="An interactive notebook of projects in AI, augmented reality and assistive technology, with a complete hackathon record."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Kamakhya Anupam Sharma — Portfolio"><meta name="twitter:description" content="Projects, field notes and podium finishes from an AI/ML engineering student in Bengaluru.">
 <link rel="icon" href="/kas-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/records.css"><link rel="stylesheet" href="/src/choreography.css"><link rel="stylesheet" href="/src/field-records.css"><link rel="stylesheet" href="/src/field-scenes.css">
 <link rel="stylesheet" href="/src/responsive-cover.css"><link rel="stylesheet" href="/src/responsive.css">
-<noscript><style>#inspect,#motion-toggle,.page-progress{display:none}.scene-poster{pointer-events:none}</style></noscript>
+<link rel="stylesheet" href="/src/compact-motion.css"><link rel="stylesheet" href="/src/motion-controls.css">
+<noscript><style>#inspect,.motion-choice,.page-progress{display:none}.scene-poster{pointer-events:none}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#about">Skip to profile</a>
@@ -19,7 +20,7 @@
 <header class="masthead" data-flow><div class="wrap nav-inner">
 <a href="#top" class="wordmark" aria-label="KAS — back to cover">KAS<span>.</span></a>
 <div class="brand-caption">KAMAKHYA<br>ANUPAM SHARMA</div>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Projects</a><a href="#wins">Wins</a></nav>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Projects</a><a href="#wins">Wins</a><label class="motion-choice"><select data-motion-choice aria-label="Portfolio motion"><option value="auto">Motion: Auto</option><option value="full">Motion: Full</option><option value="gentle">Motion: Gentle</option><option value="off">Motion: Off</option></select></label></nav>
 <a class="nav-cta" href="#contact">Let’s talk <svg><use href="#arrow-ne"/></svg></a>
 </div></header>
 <main>
@@ -50,7 +51,7 @@
 <!-- section:work -->
 <!-- section:wins -->
 <section id="contact" data-flow class="contact"><div class="wrap contact-inner"><p class="section-kicker">04 <span>/</span> CONTACT</p><div class="contact-grid"><div><p class="contact-script">Have a project in mind?</p><h2>Let’s talk<span>.</span></h2></div><div class="contact-links"><a href="https://www.linkedin.com/in/kamakhya-anupam-sharma" target="_blank" rel="noopener noreferrer"><span>Connect on LinkedIn</span><svg><use href="#arrow-ne"/></svg></a><a href="https://github.com/k-anupam-sharma" target="_blank" rel="noopener noreferrer"><span>Find me on GitHub</span><svg><use href="#arrow-ne"/></svg></a></div></div></div></section>
-</main><footer data-flow><div class="wrap footer-inner"><span>© 2026 KAMAKHYA ANUPAM SHARMA</span><button id="motion-toggle" aria-pressed="false">Motion: on</button><a href="#top">BACK TO TOP <svg><use href="#arrow-up"/></svg></a></div></footer>
+</main><footer data-flow><div class="wrap footer-inner"><span>© 2026 KAMAKHYA ANUPAM SHARMA</span><label class="motion-choice"><select data-motion-choice aria-label="Portfolio motion"><option value="auto">Motion: Auto</option><option value="full">Motion: Full</option><option value="gentle">Motion: Gentle</option><option value="off">Motion: Off</option></select></label><a href="#top">BACK TO TOP <svg><use href="#arrow-up"/></svg></a></div></footer>
 <div id="cursor-gizmo" aria-hidden="true"><div><i></i><i></i><i></i></div></div>
 <script type="module" src="/src/main.js"></script>
 </body></html>

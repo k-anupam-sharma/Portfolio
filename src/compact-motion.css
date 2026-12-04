@@ -1,0 +1,86 @@
+/* Load after responsive-cover.css and responsive.css. No viewport or pointer
+   gates: story-static means the measured composition cannot safely pin.
+   All motion uses the same document clock; none changes reading geometry.
+   The inert pinned fit clone never matches these selectors. */
+.flow-on .story-static {
+  --compact-progress: 0;
+  --compact-art-progress: 0;
+  --compact-art-x: 0px;
+  --compact-art-y: 0px;
+  --compact-art-angle: 0deg;
+  --compact-art-scale: 1;
+  --compact-line-x: 0px;
+  --compact-line-y: 0px;
+  --compact-line-angle: 0deg;
+  --compact-accent-x: 0px;
+}
+
+/* Leave the title, body copy, links and captions at their natural positions.
+   The swash and highlighted em are separate typographic accent planes. */
+.flow-on .story-static .cover-copy,
+.flow-on .story-static .chapter-copy {
+  opacity: 1;
+  transform: none !important;
+}
+.flow-on .story-static .title-swash {
+  transform: translate3d(calc(var(--compact-accent-x) * var(--motion-strength, 1)), 0, 0) rotate(-9deg);
+}
+.flow-on .story-static .chapter-copy h2 em {
+  background-image: linear-gradient(transparent 82%, rgb(203 59 35 / .19) 82%);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: calc((18% + var(--compact-progress) * 82%) * var(--motion-strength, 1)) 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Animate the image, not its interactive button, so hit targets, native pan-y
+   and optional manually opened WebGL controls remain steady and usable. */
+.flow-on .story-static .scene-stage { isolation: isolate; }
+.flow-on .story-static .scene-poster img {
+  transform-origin: 50% 65%;
+  transform: translate3d(calc(var(--compact-art-x) * var(--motion-strength, 1)), calc(var(--compact-art-y) * var(--motion-strength, 1)), 0)
+    rotate(calc(var(--compact-art-angle) * var(--motion-strength, 1)))
+    scale(calc(1 + (var(--compact-art-scale) - 1) * var(--motion-strength, 1)));
+  will-change: transform;
+}
+
+/* Two registration planes move against the poster rather than simply moving
+   the entire cover. Inset linework stays behind the art and never covers copy. */
+.flow-on .story-static .scene-stage::before,
+.flow-on .story-static .scene-stage::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.flow-on .story-static .scene-stage::before {
+  inset: 10% 7% 13%;
+  border: 1px solid rgb(203 59 35 / .35);
+  border-radius: 2px;
+  transform: translate3d(calc(var(--compact-line-x) * var(--motion-strength, 1)), calc(var(--compact-line-y) * var(--motion-strength, 1)), 0)
+    rotate(calc(var(--compact-line-angle) * var(--motion-strength, 1)));
+}
+.flow-on .story-static .scene-stage::after {
+  inset: 17% 12% 8%;
+  border-block: 1px solid rgb(80 76 65 / .25);
+  background-image: linear-gradient(90deg, rgb(80 76 65 / .16) 1px, transparent 1px);
+  background-size: 28px 100%;
+  transform: translate3d(0, calc(var(--compact-line-y) * -.5 * var(--motion-strength, 1)), 0);
+}
+
+/* An ordinary in-flow readout: no artificial scroll runway or sticky panel. */
+.flow-on .story-static .score-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px 14px;
+  color: #55534b;
+  font: 500 .5625rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.flow-on .story-static .score-line::after {
+  transform: scaleX(var(--compact-progress));
+}

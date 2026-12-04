@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
  * A small, hand-built desktop museum. All artwork, geometry and textures are
  * generated locally; no remote assets, DOM controls, or global event overrides.
  */
-export async function mountWorkstation(host, { reducedMotion = false } = {}) {
+export async function mountWorkstation(host, { reducedMotion = false, onContextLost } = {}) {
   if (!host || typeof host.appendChild !== 'function') {
     throw new TypeError('mountWorkstation requires a positioned host element.');
   }
@@ -49,8 +49,8 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
   let scrollProgress = 0;
   const pointer = new THREE.Vector2();
   const look = new THREE.Vector2();
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motionIsReduced = () => Boolean(reducedMotion || media.matches);
+  // The page resolves the visitor's explicit choice before checking system preferences.
+  const motionIsReduced = () => Boolean(reducedMotion);
   const canvas = renderer.domElement;
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab;';
   canvas.setAttribute('aria-hidden', 'true');
@@ -654,8 +654,14 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
     }
 
     const canRender = () => !disposed && !isContextLost && isIntersecting && !document.hidden && width > 0 && height > 0;
+    function fallback() {
+      if (disposed || isContextLost) return;
+      isContextLost=true; stop();
+      if (onContextLost) Promise.resolve().then(() => { if (!disposed && isContextLost) onContextLost(); });
+    }
     function render() {
-      if (canRender()) renderer.render(scene,camera);
+      if (!canRender()) return;
+      try { renderer.render(scene,camera); } catch { fallback(); }
     }
     function applyPose() {
       const p=motionIsReduced() ? 0 : scrollProgress;
@@ -714,7 +720,7 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
       applyPose();
       render();
       // Reduced motion has no idle loop: one explicit frame per interaction.
-      if (!reduced) frame = requestAnimationFrame(tick);
+      if (!reduced && canRender()) frame = requestAnimationFrame(tick);
       else lastTime = 0;
     }
     function wake() {
@@ -789,13 +795,10 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
     canvas.addEventListener('lostpointercapture',up,{passive:true});
     canvas.addEventListener('pointerleave',leave,{passive:true});
     document.addEventListener('visibilitychange',visibility);
-    if (media.addEventListener) media.addEventListener('change',motionChange);
-    else media.addListener(motionChange);
     function contextLost(event) {
       event.preventDefault();
-      stop();
-      // Leave recovery to Three.js; never start a second renderer.
-      isContextLost=true;
+      // Mobile GPU eviction may be permanent; keep the illustration available.
+      fallback();
     }
     function contextRestored() { isContextLost=false; resize(); }
     // A lost context is checked by the renderer as well; stop animation until
@@ -805,8 +808,6 @@ export async function mountWorkstation(host, { reducedMotion = false } = {}) {
     removeBindings = () => {
       window.removeEventListener('resize',resize);
       document.removeEventListener('visibilitychange',visibility);
-      if (media.removeEventListener) media.removeEventListener('change',motionChange);
-      else media.removeListener(motionChange);
       canvas.removeEventListener('pointerdown',down);
       canvas.removeEventListener('pointermove',move);
       canvas.removeEventListener('pointerup',up);

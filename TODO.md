@@ -14,3 +14,8 @@
 
 - [x] Keep the portfolio readable and navigable on small and large phones, tablets, landscape screens, laptops and wide monitors. Preserve existing projects, content and reduced-motion behavior.
 - [x] Adapt the cover to available space; account for safe areas, touch input and high-density displays. Serve responsive artwork and bound 3D rendering costs.
+
+## Motion on the published mobile site
+
+- [x] Keep visible parallax throughout the page on phones, tablets and laptops, including touch scrolling in short landscape views and when the 3D renderer is unavailable.
+- [x] Let visitors select full, gentle or off without changing device settings; remember their choice.

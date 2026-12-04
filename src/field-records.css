@@ -1,7 +1,8 @@
 /* Field records. Loaded AFTER records.css, styles.css and choreography.css.
    Only stable [data-flow] wrappers are sampled; their descendants move.
-   --phase: -1…1, --local: 0…1, --focus: 0…1, --amp: 0/.5/1.
-   No motion exists outside body.flow-on. Notes and interactive text never move. */
+   --phase: -1…1, --depth: phase × amp (pre-scaled), --local/--focus: 0…1.
+   --amp is chosen by the shared controller, including gentler OS-reduce motion.
+   No motion exists outside body.flow-on:not(.nomotion). Notes and interactive text never move. */
 #work, #wins { --field-red: #b7351f; }
 #work .records-featured {
   display: block;
@@ -32,6 +33,7 @@
 #work .records-project-image .project-window {
   position: relative;
   display: block;
+  overflow: hidden;
   overflow: clip;
   border-radius: 0;
   aspect-ratio: 1.42;
@@ -207,26 +209,30 @@
 #wins .records-distinctions > li::after { left: 136px; }
 
 /* A single shared timeline, opposing depths. No sampled node is transformed. */
-body.flow-on #work .records-project-image .project-window { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -30px), 0); }
-body.flow-on #work .records-project-image .project-window img { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 7%), 0) scale(calc(1 + var(--amp, 1) * .18)); }
-body.flow-on #work .records-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 18px), calc(var(--phase, 0) * var(--amp, 1) * 32px), 0); }
-body.flow-on #work .records-plate-number { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -16px), calc(var(--phase, 0) * var(--amp, 1) * -44px), 0); }
-body.flow-on #work .records-plate-scale { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 22px), 0); }
-body.flow-on #work .records-project:nth-child(even) .records-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -18px), calc(var(--phase, 0) * var(--amp, 1) * 32px), 0); }
-body.flow-on #work .records-archive > summary::after { transform: scaleX(calc(1 - var(--amp, 1) * .75 + var(--local, 0) * var(--amp, 1) * .75)); }
-body.flow-on #work .records-row-layer { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * 16px), 0); }
-body.flow-on #work .records-repo::after { transform: scaleX(calc(1 - var(--amp, 1) * .92 + var(--focus, 0) * var(--amp, 1) * .92)); opacity: calc(.25 - var(--amp, 1) * .1 + var(--focus, 0) * var(--amp, 1) * .5); }
-body.flow-on #wins .records-score-registration { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * -12px), calc(var(--phase, 0) * var(--amp, 1) * 20px), 0); }
-body.flow-on #wins .records-podium-chart { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -10px), 0); }
-body.flow-on #wins .records-award-layer { transform: translate3d(calc(var(--phase, 0) * var(--amp, 1) * 7px), calc(var(--phase, 0) * var(--amp, 1) * 20px), 0); }
-body.flow-on #wins .records-award::after, body.flow-on #wins .records-distinctions > li::after { transform: scaleX(calc(1 - var(--amp, 1) * .88 + var(--focus, 0) * var(--amp, 1) * .88)); opacity: calc(.2 - var(--amp, 1) * .1 + var(--focus, 0) * var(--amp, 1) * .55); }
-body.flow-on #wins .records-distinction-layer { transform: translate3d(0, calc(var(--phase, 0) * var(--amp, 1) * -14px), 0); }
+body.flow-on:not(.nomotion) #work .records-project-image .project-window { transform: translate3d(0, calc(var(--depth, 0) * -30px), 0); }
+body.flow-on:not(.nomotion) #work .records-project-image .project-window img { transform: translate3d(0, calc(var(--depth, 0) * 7%), 0) scale(calc(1 + var(--amp, 1) * .18)); }
+body.flow-on:not(.nomotion) #work .records-registration { transform: translate3d(calc(var(--depth, 0) * 18px), calc(var(--depth, 0) * 32px), 0); }
+body.flow-on:not(.nomotion) #work .records-plate-number { transform: translate3d(calc(var(--depth, 0) * -16px), calc(var(--depth, 0) * -44px), 0); }
+body.flow-on:not(.nomotion) #work .records-plate-scale { transform: translate3d(0, calc(var(--depth, 0) * 22px), 0); }
+body.flow-on:not(.nomotion) #work .records-project:nth-child(even) .records-registration { transform: translate3d(calc(var(--depth, 0) * -18px), calc(var(--depth, 0) * 32px), 0); }
+body.flow-on:not(.nomotion) #work .records-archive > summary::after { --record-local: calc(var(--local, 0) * var(--amp, 1)); transform: scaleX(calc(1 - var(--amp, 1) * .75 + var(--record-local, 0) * .75)); }
+body.flow-on:not(.nomotion) #work .records-row-layer { transform: translate3d(0, calc(var(--depth, 0) * 16px), 0); }
+body.flow-on:not(.nomotion) #work .records-repo::after { --record-focus: calc(var(--focus, 0) * var(--amp, 1)); transform: scaleX(calc(1 - var(--amp, 1) * .92 + var(--record-focus, 0) * .92)); opacity: calc(.25 - var(--amp, 1) * .1 + var(--record-focus, 0) * .5); }
+body.flow-on:not(.nomotion) #wins .records-score-registration { transform: translate3d(calc(var(--depth, 0) * -12px), calc(var(--depth, 0) * 20px), 0); }
+body.flow-on:not(.nomotion) #wins .records-podium-chart { transform: translate3d(0, calc(var(--depth, 0) * -10px), 0); }
+body.flow-on:not(.nomotion) #wins .records-award-layer { transform: translate3d(calc(var(--depth, 0) * 7px), calc(var(--depth, 0) * 20px), 0); }
+body.flow-on:not(.nomotion) #wins .records-award::after, body.flow-on:not(.nomotion) #wins .records-distinctions > li::after { --record-focus: calc(var(--focus, 0) * var(--amp, 1)); transform: scaleX(calc(1 - var(--amp, 1) * .88 + var(--record-focus, 0) * .88)); opacity: calc(.2 - var(--amp, 1) * .1 + var(--record-focus, 0) * .55); }
+body.flow-on:not(.nomotion) #wins .records-distinction-layer { transform: translate3d(0, calc(var(--depth, 0) * -14px), 0); }
 
 @media (max-width: 800px) {
   #work .records-project, #work .records-project:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 36px; }
   #work .records-project:nth-child(even) .records-project-image, #work .records-project:nth-child(even) .records-project-copy { grid-column: 1; grid-row: auto; }
   #work .records-project-image { padding: 12px 10px 0; }
   #work .records-project-image .project-window { aspect-ratio: 1.42; }
+  /* Opposing frame/image depths remain legible on phones. At every amplitude,
+     8% image travel is inside the 10% × amp overscan on each vertical edge. */
+  body.flow-on:not(.nomotion) #work .records-project-image .project-window { transform: translate3d(0, calc(var(--depth, 0) * -46px), 0); }
+  body.flow-on:not(.nomotion) #work .records-project-image .project-window img { transform: translate3d(0, calc(var(--depth, 0) * 8%), 0) scale(calc(1 + var(--amp, 1) * .2)); }
   #work .records-plate-number { top: -14px; font-size: clamp(44px, 10vw, 66px); }
   #work .records-registration { inset: 0 22px 42px 0; }
   #work .records-project-copy { padding-top: 0; }
@@ -263,23 +269,22 @@ body.flow-on #wins .records-distinction-layer { transform: translate3d(0, calc(v
   #wins .records-distinctions > li::after { left: 0; }
   #wins .records-distinction-heading { margin-top: 32px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  body.flow-on #work .records-project-image .project-window,
-  body.flow-on #work .records-project-image .project-window img,
-  body.flow-on #work .records-registration,
-  body.flow-on #work .records-project:nth-child(even) .records-registration,
-  body.flow-on #work .records-plate-number,
-  body.flow-on #work .records-plate-scale,
-  body.flow-on #work .records-archive > summary::after,
-  body.flow-on #work .records-row-layer,
-  body.flow-on #work .records-repo::after,
-  body.flow-on #wins .records-score-registration,
-  body.flow-on #wins .records-podium-chart,
-  body.flow-on #wins .records-award-layer,
-  body.flow-on #wins .records-award::after,
-  body.flow-on #wins .records-distinctions > li::after,
-  body.flow-on #wins .records-distinction-layer { transform: none !important; will-change: auto; }
-}
+/* Explicit no-motion wins even if a stale flow-on class remains. */
+  body.nomotion #work .records-project-image .project-window,
+  body.nomotion #work .records-project-image .project-window img,
+  body.nomotion #work .records-registration,
+  body.nomotion #work .records-project:nth-child(even) .records-registration,
+  body.nomotion #work .records-plate-number,
+  body.nomotion #work .records-plate-scale,
+  body.nomotion #work .records-archive > summary::after,
+  body.nomotion #work .records-row-layer,
+  body.nomotion #work .records-repo::after,
+  body.nomotion #wins .records-score-registration,
+  body.nomotion #wins .records-podium-chart,
+  body.nomotion #wins .records-award-layer,
+  body.nomotion #wins .records-award::after,
+  body.nomotion #wins .records-distinctions > li::after,
+  body.nomotion #wins .records-distinction-layer { transform: none !important; will-change: auto; }
 @media print {
   #wins .records-podium-panel { position: relative; top: auto; }
   #work .records-project, #wins .records-award, #wins .records-distinctions > li { break-inside: avoid; }

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 const sections = ['work', 'wins'];
 export default defineConfig({
   appType:'mpa',
+  // Keep the core DOM motion bundle usable on older mobile OS releases.
+  build: {target:['es2019','safari14','chrome80','firefox78']},
   server: {host:'0.0.0.0',port:3000,strictPort:true,allowedHosts:true},
   plugins:[{
     name:'portfolio-sections',

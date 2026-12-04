@@ -2,7 +2,7 @@
 
 A static, single-page engineering notebook for Kamakhya Anupam Sharma. Start with `pnpm install --frozen-lockfile` and `pnpm dev`. `pnpm test` runs the scroll regression suite. `pnpm build` produces the site in `dist/`.
 
-The cover is an illustrated red workstation. Select **Inspect in 3D** or click the illustration to use the interactive Three.js model. The controls work without dragging; there is no wheel binding, scroll lock or full-screen interstitial. The page uses Lenis on compatible devices, native touch scrolling, continuous scroll-linked transforms, and a motion-off control. System reduced-motion preferences take precedence.
+The cover is an illustrated red workstation. Select **Inspect in 3D** or click the illustration to use the interactive Three.js model. The controls work without dragging; there is no wheel binding, scroll lock or full-screen interstitial. Touch devices scrub the illustrated rig immediately instead of compiling the 3D scene on the first swipe. Tap **Inspect in 3D** to open the model. Phones and tablets use native scrolling; a desktop wheel can use Lenis as an optional enhancement. In the header and footer, **Motion** offers Auto, Full, Gentle and Off. Auto uses Full normally and Gentle when the OS requests reduced motion. Gentle keeps a smaller, scroll-driven effect without the pinned sequence or automatic 3D. An explicit choice overrides Auto and is remembered on this device.
 
 ## Content and visual sources
 
@@ -18,7 +18,9 @@ The hero, portrait and project illustrations are included in `public/media/` and
 
 `src/document-flow.js` samples native document scroll once per animation frame. It caches layout extents until a resize, content change or archive disclosure, then feeds one continuous coordinate to the cover rig, paper layers, diagrams, illustration windows, index, award log and final contact spread. Scrolling backwards retraces the same poses. No content navigation depends on scrolling a canvas or swiping a horizontal panel.
 
-The coordinate marks in the outer margin show the current chapter and reading progress. On smaller screens the motion is scaled down; the motion switch and OS preference restore the static reading layout. The computer study draws on [tinyPod’s product storytelling](https://thetinypod.com/); it uses original models, not tinyPod assets or code.
+The coordinate marks in the outer margin show the current chapter and reading progress. Small screens keep visible, reversible parallax. When a cover cannot pin, its illustration and accents still move while text stays in normal reading order. Off restores the static reading layout. The computer study draws on [tinyPod’s product storytelling](https://thetinypod.com/); it uses original models, not tinyPod assets or code.
+
+To reproduce mobile motion checks, install Python Playwright and its Chromium/WebKit browsers, then run `python3 scripts/check-mobile-motion.py http://localhost:3000 --fast` (or pass the deployed URL). The test checks computed foreground transforms with WebGL blocked. Chromium uses touch input; WebKit uses deterministic forward and backward scroll. These are browser emulations, not physical-device tests.
 
 ## Display sizes and input
 
