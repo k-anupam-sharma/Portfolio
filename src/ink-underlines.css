@@ -18,30 +18,31 @@ body.flow-on:not(.nomotion) #work .records-archive > summary::after {
   opacity: calc(.35 + var(--record-local, 0) * .35);
 }
 
-/* Orange heading accents use one smooth brush swoosh: a soft, rounded entry
-   that gradually narrows into a long rising tip, like a single hand-drawn pass.
-   The absolutely positioned ink never changes text metrics or document flow. */
-#about .section-title em,
-#work .section-title em,
-#wins .section-title em,
-.cover .chapter-copy h2 em {
+/* Give each word its own fitted brush swoosh. Inline-block word spans provide
+   an exact text-width box; the normal inter-word space keeps adjacent strokes
+   separated. The ink sits below the glyphs without changing layout. */
+#about .section-title em > span,
+#work .section-title em > span,
+#wins .section-title em > span,
+.cover .chapter-copy h2 em > span {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
   isolation: isolate;
 }
 body .cover .chapter-copy h2 em,
 body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em { background-image: none; }
-#about .section-title em::after,
-#work .section-title em::after,
-#wins .section-title em::after,
-.cover .chapter-copy h2 em::after {
+#about .section-title em > span::after,
+#work .section-title em > span::after,
+#wins .section-title em > span::after,
+.cover .chapter-copy h2 em > span::after {
   content: '';
   position: absolute;
   z-index: -1;
   left: 0;
   right: 0;
-  bottom: -.19em;
-  height: .34em;
+  bottom: -.34em;
+  height: .28em;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 32'%3E%3Cpath fill='%23e44127' d='M2 5.2C2 2.2 6.5 1 18 1c92-.6 188 7 281 29.5-95-17.9-191-22.1-281-21.7C6.5 8.8 2 8 2 5.2Z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -57,10 +58,10 @@ body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em {
   --ink-progress: clamp(0, calc((var(--local, 0) - .04) * 1.8), 1);
   --ink-draw: calc(var(--ink-progress) * var(--amp, 1));
 }
-body.flow-on:not(.nomotion) #about .section-title em::after,
-body.flow-on:not(.nomotion) #work .section-title em::after,
-body.flow-on:not(.nomotion) #wins .section-title em::after,
-body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em::after {
+body.flow-on:not(.nomotion) #about .section-title em > span::after,
+body.flow-on:not(.nomotion) #work .section-title em > span::after,
+body.flow-on:not(.nomotion) #wins .section-title em > span::after,
+body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em > span::after {
   clip-path: inset(0 calc((1 - var(--ink-draw, 0)) * 100%) 0 0);
   opacity: calc(.24 + var(--ink-draw, 0) * .42);
 }
@@ -69,7 +70,7 @@ body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em::after {
 body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em {
   --ink-draw: calc(var(--compact-progress, 0) * var(--motion-strength, 1));
 }
-body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em::after {
+body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em > span::after {
   clip-path: inset(0 calc((1 - var(--ink-draw, 0)) * 100%) 0 0);
   opacity: calc(.24 + var(--ink-draw, 0) * .42);
 }

@@ -22,5 +22,5 @@
 
 ## Award log interaction restoration
 
-- [x] Use natural, tapered orange brush-swoosh underlines on highlighted headings, revealed with the existing scroll timeline and kept independent of layout.
+- [x] Give each highlighted word its own natural, tapered orange brush-swoosh underline, sized to the word, spaced below the glyphs, revealed with the existing scroll timeline and kept independent of layout.
 - [x] Hold Field Results / Bengaluru in place while the nine Placement register entries scroll, then release it before Additional distinctions. Keep the register readable on small screens.
