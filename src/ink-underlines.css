@@ -18,21 +18,37 @@ body.flow-on:not(.nomotion) #work .records-archive > summary::after {
   opacity: calc(.35 + var(--record-local, 0) * .35);
 }
 
-/* Only orange emphasized heading words get a fine typographic stroke.
-   Backgrounds clone across wrapped words without changing their inline boxes.
-   Each heading is its own sampled surface: a long/expanded archive or the
-   stacked phone profile cannot finish the stroke before its word is visible. */
+/* Orange heading accents use one smooth brush swoosh: a soft, rounded entry
+   that gradually narrows into a long rising tip, like a single hand-drawn pass.
+   The absolutely positioned ink never changes text metrics or document flow. */
 #about .section-title em,
 #work .section-title em,
 #wins .section-title em,
 .cover.story-enabled .chapter-copy h2 em {
-  --ink-alpha: .25;
-  background-image: linear-gradient(rgb(206 60 36 / var(--ink-alpha)), rgb(206 60 36 / var(--ink-alpha)));
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+body .cover .chapter-copy h2 em,
+body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em { background-image: none; }
+#about .section-title em::after,
+#work .section-title em::after,
+#wins .section-title em::after,
+.cover .chapter-copy h2 em::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -.19em;
+  height: .34em;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 32'%3E%3Cpath fill='%23e44127' d='M2 5.2C2 2.2 6.5 1 18 1c92-.6 188 7 281 29.5-95-17.9-191-22.1-281-21.7C6.5 8.8 2 8 2 5.2Z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: left calc(100% - .025em);
-  background-size: 100% 1px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background-position: left center;
+  background-size: 100% 100%;
+  opacity: .34;
+  clip-path: inset(0);
 }
 body.flow-on:not(.nomotion) #about .section-title em,
 body.flow-on:not(.nomotion) #work .section-title em,
@@ -40,8 +56,22 @@ body.flow-on:not(.nomotion) #wins .section-title em,
 body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em {
   --ink-progress: clamp(0, calc((var(--local, 0) - .04) * 1.8), 1);
   --ink-draw: calc(var(--ink-progress) * var(--amp, 1));
-  --ink-alpha: calc(.25 + var(--ink-draw) * .25);
-  background-size: calc(100% - var(--amp, 1) * 78% + var(--ink-draw) * 78%) 1px;
+}
+body.flow-on:not(.nomotion) #about .section-title em::after,
+body.flow-on:not(.nomotion) #work .section-title em::after,
+body.flow-on:not(.nomotion) #wins .section-title em::after,
+body.flow-on:not(.nomotion) .cover.story-enabled .chapter-copy h2 em::after {
+  clip-path: inset(0 calc((1 - var(--ink-draw, 0)) * 100%) 0 0);
+  opacity: calc(.24 + var(--ink-draw, 0) * .42);
+}
+/* The compact cover has its own measured chapter clock on phones and when
+   the full pinned composition does not fit the available viewport. */
+body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em {
+  --ink-draw: calc(var(--compact-progress, 0) * var(--motion-strength, 1));
+}
+body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em::after {
+  clip-path: inset(0 calc((1 - var(--ink-draw, 0)) * 100%) 0 0);
+  opacity: calc(.24 + var(--ink-draw, 0) * .42);
 }
 /* The pinned hero's actual orange em appears with its own chapter blend.
    Reuse those document-clock coordinates, leaving fonts/colors/black words,

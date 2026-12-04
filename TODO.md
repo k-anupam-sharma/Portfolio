@@ -22,5 +22,5 @@
 
 ## Award log interaction restoration
 
-- [x] Restore subtle orange underline animations that follow the scroll.
+- [x] Use natural, tapered orange brush-swoosh underlines on highlighted headings, revealed with the existing scroll timeline and kept independent of layout.
 - [x] Hold Field Results / Bengaluru in place while the nine Placement register entries scroll, then release it before Additional distinctions. Keep the register readable on small screens.
