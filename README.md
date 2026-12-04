@@ -22,6 +22,8 @@ The coordinate marks in the outer margin show the current chapter and reading pr
 
 To reproduce mobile motion checks, install Python Playwright and its Chromium/WebKit browsers, then run `python3 scripts/check-mobile-motion.py http://localhost:3000 --fast` (or pass the deployed URL). The test checks computed foreground transforms with WebGL blocked. Chromium uses touch input; WebKit uses deterministic forward and backward scroll. These are browser emulations, not physical-device tests.
 
+In the Award Log, the Field Results / Bengaluru panel sticks within the nine-row Placement register and scrolls away at its end. Wide screens get the full podium card; narrow screens keep the same counts and chart in a compact strip above the rows. Motion: Off uses ordinary document flow. `python3 scripts/check-award-log.py http://localhost:3000 webkit` (or `chromium`) checks the hold, release and reverse scroll at laptop, tablet and phone sizes.
+
 ## Display sizes and input
 
 The site uses available space rather than device names. A phone gets a two-row navigation bar and stacked project plates; tablets and laptops gain columns as the content fits. The cover keeps its scroll-driven 3D study when the text, controls and illustration fit the visible area. In a shallow or zoomed view the same three chapters are laid out in reading order. The outer gutters account for screen cutouts and the footer clears the home indicator. Pinch zoom remains enabled.

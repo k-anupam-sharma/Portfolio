@@ -19,3 +19,8 @@
 
 - [x] Keep visible parallax throughout the page on phones, tablets and laptops, including touch scrolling in short landscape views and when the 3D renderer is unavailable.
 - [x] Let visitors select full, gentle or off without changing device settings; remember their choice.
+
+## Award log interaction restoration
+
+- [x] Restore subtle orange underline animations that follow the scroll.
+- [x] Hold Field Results / Bengaluru in place while the nine Placement register entries scroll, then release it before Additional distinctions. Keep the register readable on small screens.

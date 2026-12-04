@@ -12,3 +12,13 @@ test('the sticky awards scorecard inherits progress from a stable grid', () => {
   assert.match(grid, /\bdata-flow\b/);
   assert.doesNotMatch(card, /\bdata-flow\b/);
 });
+
+test('the sticky boundary contains all nine placements but ends before additional distinctions', () => {
+  const html = readFileSync(new URL('../sections/wins.html', import.meta.url), 'utf8');
+  const start = html.indexOf('class="records-award-layout"');
+  const nextHeading = html.indexOf('records-distinction-heading');
+  assert.ok(start >= 0 && nextHeading > start);
+  const register = html.slice(start, nextHeading);
+  assert.equal((register.match(/class="records-award"/g) || []).length, 9);
+  assert.match(register, /<\/ol>\s*<\/div>\s*<\/div>\s*<div[^>]*$/);
+});

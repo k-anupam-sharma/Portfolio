@@ -1,5 +1,16 @@
 // The entire archive remains usable when JavaScript is unavailable.
 export function initRecords() {
+  // Measure the stationary card only when its size changes. The browser pins it
+  // against the ledger; no scroll listener or JS positioning is involved.
+  const scorecard = document.querySelector('#wins .records-podium-panel');
+  if (scorecard && !scorecard.dataset.measured) {
+    const grid = scorecard.parentElement;
+    const measure = () => grid.style.setProperty('--podium-height', `${scorecard.offsetHeight}px`);
+    scorecard.dataset.measured = 'true';
+    measure();
+    if (typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(scorecard);
+    else { window.addEventListener('resize', measure, {passive:true}); document.fonts?.ready.then(measure); }
+  }
   const work = document.getElementById('work');
   if (!work || work.dataset.recordsInitialized === 'true') return;
 
