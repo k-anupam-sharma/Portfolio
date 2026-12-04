@@ -6,7 +6,7 @@ The cover is an illustrated red workstation. Select **Inspect in 3D** or click t
 
 ## Content and visual sources
 
-GitHub inventory: https://api.github.com/users/k-anupam-sharma/repos?per_page=100 — 27 owned public repositories, including four forks, captured on 4 December 2026. Documentation for the three featured repositories informs their summaries; artwork is conceptual, not a product screenshot.
+GitHub inventory: https://api.github.com/users/k-anupam-sharma/repos?per_page=100 — 27 owned public repositories, including four forks, captured on 4 December 2026. The three featured projects are [Vyapaar AI](https://github.com/k-anupam-sharma/VyapaarAI-ManusVersion#readme), [VSense](https://github.com/k-anupam-sharma/VSense---Assistive-App-for-Android#readme), and [DevCheck](https://github.com/k-anupam-sharma/DevCheck#readme). Their READMEs inform the summaries and scroll chapters. Project artwork is illustrative, not a product screenshot.
 
 Profile: https://www.linkedin.com/in/kamakhya-anupam-sharma and the owner-supplied biography. The nine podium entries include ideathons and non-first placements. The other three distinctions are presented separately. Portrait from the public LinkedIn profile, used for the subject’s portfolio.
 

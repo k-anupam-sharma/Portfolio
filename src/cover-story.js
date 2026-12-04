@@ -25,7 +25,7 @@ export function createCoverStory({isCalm,requestModel,pose}) {
     if(active!==idx){
       active=idx;marks.forEach((el,i)=>el.classList.toggle('is-current',i===idx));
       groups.forEach((el,i)=>{el.inert=enabled&&i!==idx;el.setAttribute('aria-hidden',String(enabled&&i!==idx))});
-      label.textContent=['Assembly','Assistive vision','Medical education'][idx];
+      label.textContent=['Assembly','Vyapaar AI + DevCheck','VSense'][idx];
     }
     if(enabled&&p>.035&&p<.995&&!pending&&top+height>0&&top<viewport){pending=true;requestModel()}
     pose(p);
