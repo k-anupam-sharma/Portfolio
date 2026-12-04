@@ -24,7 +24,7 @@ body.flow-on:not(.nomotion) #work .records-archive > summary::after {
 #about .section-title em,
 #work .section-title em,
 #wins .section-title em,
-.cover.story-enabled .chapter-copy h2 em {
+.cover .chapter-copy h2 em {
   position: relative;
   display: inline-block;
   isolation: isolate;
@@ -74,8 +74,8 @@ body.flow-on:not(.nomotion) .cover.story-static .chapter-copy h2 em::after {
   opacity: calc(.24 + var(--ink-draw, 0) * .42);
 }
 /* The pinned hero's actual orange em appears with its own chapter blend.
-   Reuse those document-clock coordinates, leaving fonts/colors/black words,
-   the measuring clone, and compact-motion.css's original highlight untouched. */
+   Reuse those document-clock coordinates, leaving fonts/colors/black words
+   and the inert measuring clone untouched. */
 body.flow-on:not(.nomotion) .cover.story-enabled .chapter-mid h2 em {
   --ink-progress: var(--middle-o, 0);
 }
